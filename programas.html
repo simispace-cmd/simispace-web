@@ -5,12 +5,18 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Programas · SimiSpace</title>
 <meta name="description" content="Programas de SimiSpace: AERIS, ASTRA, VITALIS y NOVA.">
+<meta name="theme-color" content="#000000">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="SimiSpace">
+<meta property="og:title" content="Programas · SimiSpace">
+<meta property="og:description" content="AERIS, ASTRA, VITALIS y NOVA: los programas de SimiSpace.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Jost:wght@600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="site.css">
 </head>
 <body class="sub">
 <script src="chrome.js"></script>
+<main id="main">
 
 <section class="panel short">
 <img src="m/bioreactor.jpg" alt="" style="object-position:50% 40%">
@@ -91,5 +97,6 @@ $('#pitems').onclick=e=>{const b=e.target.closest('button');if(b)pick(+b.dataset
 openP(location.hash.slice(1));addEventListener('hashchange',()=>openP(location.hash.slice(1)));
 }
 </script>
+</main>
 </body>
 </html>

@@ -3,7 +3,7 @@ const PAGES=[['index.html','Inicio'],['programas.html','Programas'],['delivery.h
 const here=((location.pathname.split('/').pop()||'index').replace(/\.html$/,''))+'.html';
 const s=document.currentScript;
 const ic=document.createElement('link');ic.rel='icon';ic.href='m/emblem.png';document.head.appendChild(ic);
-s.insertAdjacentHTML('afterend',`<header id="nav"><div class="wrap">
+s.insertAdjacentHTML('afterend',`<a class="skip" href="#main">Saltar al contenido</a><header id="nav"><div class="wrap">
 <a class="logo" href="index.html" aria-label="SimiSpace, inicio"><img class="em" src="m/emblem.png" alt=""><img src="m/wordmark.png" alt="SimiSpace"></a>
 <nav id="links">${PAGES.slice(1).map(([h,t])=>`<a href="${h}"${h===here?' aria-current="page"':''}>${t}</a>`).join('')}</nav>
 <button id="menu" aria-label="Abrir menú" aria-expanded="false"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 7h18M3 12h18M3 17h18"/></svg></button>
@@ -22,5 +22,13 @@ addEventListener('DOMContentLoaded',()=>{
  const co=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;co.unobserve(e.target);if(RM)return;const el=e.target,n=+el.dataset.n,from=n>1000?n-20:0,t0=performance.now();
   (function f(t){const k=Math.min(1,(t-t0)/1500);el.textContent=Math.round(from+(n-from)*(1-(1-k)**3));if(k<1)requestAnimationFrame(f)})(t0)}),{threshold:.6});
  document.querySelectorAll('[data-n]').forEach(el=>co.observe(el));
+ /* videos: only play while on screen */
+ const vo=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;if(e.isIntersecting){v.play().catch(()=>{})}else v.pause()}),{threshold:.05});
+ document.querySelectorAll('video').forEach(v=>{v.muted=true;if(!v.closest('#top,.panel.short'))v.preload='metadata';vo.observe(v)});
+ new MutationObserver(ms=>ms.forEach(m=>m.addedNodes.forEach(n=>{if(n.tagName==='VIDEO')vo.observe(n);else if(n.querySelectorAll)n.querySelectorAll('video').forEach(v=>vo.observe(v))}))).observe(document.body,{childList:true,subtree:true});
+ /* page transitions */
+ document.addEventListener('click',e=>{const a=e.target.closest('a');if(!a||a.target||e.metaKey||e.ctrlKey||e.shiftKey)return;const u=new URL(a.href,location.href);
+  if(u.origin!==location.origin||(u.pathname===location.pathname&&u.hash))return;e.preventDefault();document.body.classList.add('leaving');setTimeout(()=>location.href=u.href,RM?0:260)});
+ addEventListener('pageshow',e=>{if(e.persisted)document.body.classList.remove('leaving')});
 });
 }

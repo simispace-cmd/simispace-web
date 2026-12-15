@@ -5,12 +5,18 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>SimiSpace</title>
 <meta name="description" content="SimiSpace es el programa espacial de Farmacias Similares: sistemas aéreos, vehículos espaciales, ciencias de la vida y educación desde México.">
+<meta name="theme-color" content="#000000">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="SimiSpace">
+<meta property="og:title" content="SimiSpace">
+<meta property="og:description" content="La ventana de México y Latinoamérica al espacio. Programa espacial de Farmacias Similares.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Jost:wght@600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="site.css">
 </head>
 <body>
 <script src="chrome.js"></script>
+<main id="main">
 
 <style>
 #top .rot{display:grid;max-width:20ch;margin-bottom:30px;font-size:clamp(26px,3.6vw,50px);font-weight:600;line-height:1.08}
@@ -19,6 +25,14 @@
 #top .rot span.on{opacity:1}
 #top .wrap>*{animation:up 1.1s cubic-bezier(.2,.7,.2,1) both}
 #top .wrap>*:nth-child(2){animation-delay:.2s}
+.camp{position:absolute;right:max(clamp(20px,4vw,48px),calc((100vw - 1280px)/2 + 48px));bottom:clamp(64px,13vh,140px);display:block;width:300px;padding:20px 22px;border:1px solid rgba(255,255,255,.28);background:rgba(0,0,0,.45);backdrop-filter:blur(10px);text-decoration:none;animation:up 1.1s .45s cubic-bezier(.2,.7,.2,1) both;transition:border-color .3s,background .3s}
+.camp:hover{border-color:#fff;background:rgba(0,0,0,.6)}
+.camp .label{margin-bottom:10px;display:flex;align-items:center;gap:8px}
+.camp .label i{width:6px;height:6px;background:#fff;animation:blink 1.6s steps(2) infinite}
+@keyframes blink{50%{opacity:.2}}
+.camp strong{display:block;font:700 19px/1.15 var(--head);text-transform:uppercase;margin-bottom:6px}
+.camp span{color:#c9ccd2;font-size:14px}
+@media(max-width:860px){.camp{display:none}}
 </style>
 <section class="panel" id="top">
 <video src="m/simirocket.mp4" poster="m/simirocket.jpg" autoplay muted loop playsinline></video>
@@ -27,6 +41,7 @@
 <h1 class="rot" id="rot"><span class="on">Somos la ventana de México y Latinoamérica al espacio</span><span aria-hidden="true">Una farmacia con programa espacial</span></h1>
 <div><a class="btn" href="programas.html">Conoce más</a></div>
 </div>
+<a class="camp" href="ruta.html#zerog"><span class="label"><i></i>Próxima campaña</span><strong>Zero G Flight</strong><span>Validación de desarrollos en microgravedad · En preparación</span></a>
 </section>
 
 <style>
@@ -55,16 +70,49 @@
 <div class="pic" style="background:radial-gradient(70% 60% at 50% 55%,#14203d,#0b0c10)"><img class="ct" src="m/kiosko.png" alt="Kiosco de recolección de SimiSpace con paneles solares y plataforma para dron"></div>
 </section>
 
-<section class="panel">
-<img src="m/plush.jpg" alt="Dr. Simi en la estratósfera durante la misión de globo de SimiSpace" style="object-position:50% 35%">
-<div class="sh"></div>
-<div class="wrap rv">
-<span class="label">ASTRA · Misión estratosférica</span>
-<h2>Primer vuelo a la estratósfera</h2>
-<p class="lead">Nuestra primera carga útil alcanzó la estratósfera a bordo de un globo de gran altitud. Es el punto de partida de una ruta que termina en órbita.</p>
-<a class="btn" href="ruta.html">Ruta al espacio</a>
+<style>
+#asc{position:relative;height:520vh;background:#000}
+#asc .stick{position:sticky;top:0;height:100svh;overflow:hidden;background:linear-gradient(180deg,var(--s1,#2e6fc4),var(--s2,#a8cdf0))}
+#asc canvas{position:absolute;inset:0;width:100%;height:100%;opacity:var(--st,0)}
+#asc .earth{position:absolute;left:50%;top:var(--et,80%);width:var(--ew,420vw);aspect-ratio:1;transform:translateX(-50%);border-radius:50%;background:radial-gradient(circle at 50% 0%,var(--e1,#2c4a33) 0%,var(--e2,#0d1a12) 35%,#02050a 70%);box-shadow:0 0 0 2px rgba(150,200,255,var(--ag,0)),0 -20px 80px 30px rgba(90,160,255,var(--ag,0))}
+#asc .ui{position:relative;z-index:2;height:100%;display:grid;grid-template-columns:auto 1fr;gap:clamp(28px,6vw,110px);align-items:center;padding-top:76px}
+.altm{display:flex;gap:22px;align-items:stretch;height:min(62vh,560px)}
+.rail{position:relative;width:1px;background:rgba(255,255,255,.35)}
+.rail i{position:absolute;left:-5px;width:11px;height:11px;margin-bottom:-5px;background:#fff;bottom:var(--p,0%)}
+.ticks{position:relative;width:96px}
+.ticks span{position:absolute;left:0;transform:translateY(50%);font:600 11px/1 Barlow,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.55);white-space:nowrap;transition:color .3s}
+.ticks span::before{content:"";display:inline-block;width:10px;height:1px;margin-right:8px;vertical-align:middle;background:currentColor}
+.ticks span.on{color:#fff}
+.readout{display:flex;flex-direction:column;justify-content:flex-end}
+.readout small{font:600 11px/1 Barlow,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:rgba(255,255,255,.65);margin-bottom:10px}
+.readout b{font:700 clamp(44px,6vw,88px)/.9 var(--head);font-variant-numeric:tabular-nums;white-space:nowrap}
+.readout em{font:600 15px/1 Barlow,sans-serif;font-style:normal;letter-spacing:.16em;margin-top:10px;color:rgba(255,255,255,.8)}
+.cards{position:relative;height:min(62vh,560px);max-width:560px}
+.cards article{position:absolute;inset:auto 0 0 0;opacity:0;transform:translateY(26px);transition:opacity .6s ease,transform .7s cubic-bezier(.2,.7,.2,1);pointer-events:none}
+.cards article.on{opacity:1;transform:none;pointer-events:auto}
+.cards .thumb{width:min(100%,380px);aspect-ratio:16/10;margin-bottom:26px;overflow:hidden;background:rgba(0,0,0,.35);border:1px solid rgba(255,255,255,.2)}
+.cards .thumb img{width:100%;height:100%;object-fit:cover}
+.cards .thumb img.ct{object-fit:contain;padding:6%}
+.cards h2{margin-bottom:16px}
+.cards p{text-shadow:0 1px 12px rgba(0,0,0,.35);color:rgba(255,255,255,.9);max-width:44ch;margin-bottom:24px}
+.cards .label{color:rgba(255,255,255,.7)}
+@media(max-width:760px){#asc{height:480vh}#asc .ui{grid-template-columns:1fr;align-content:end;gap:22px;padding-bottom:44px}.altm{height:auto}.rail,.ticks{display:none}.cards{height:auto;min-height:330px}.cards .thumb{display:none}.readout b{font-size:46px}}
+</style>
+<section id="asc" aria-label="Ascenso: de la superficie a la órbita">
+<div class="stick">
+<canvas id="stars" aria-hidden="true"></canvas>
+<div class="earth" aria-hidden="true"></div>
+<div class="ui wrap">
+<div class="altm">
+<div class="rail"><i></i></div>
+<div class="ticks" id="ticks"></div>
+<div class="readout"><small>Altitud</small><b id="km">0</b><em id="unit">M</em></div>
+</div>
+<div class="cards" id="cards"></div>
+</div>
 </div>
 </section>
+
 
 <style>
 .progs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--line);margin-top:56px}
@@ -107,5 +155,48 @@ const sp=[...document.querySelectorAll('#rot span')];let i=0;
 if(!matchMedia('(prefers-reduced-motion: reduce)').matches)setInterval(()=>{sp[i].classList.remove('on');sp[i].setAttribute('aria-hidden','true');i=(i+1)%sp.length;sp[i].classList.add('on');sp[i].removeAttribute('aria-hidden')},6500);
 }
 </script>
+<script>
+{
+const $=s=>document.querySelector(s);
+const sec=$('#asc'),stick=sec.querySelector('.stick');
+const ST=[
+ {km:.12,l:'AERIS · Baja altitud',t:'Simi Delivery',d:'Drones autónomos llevan medicamentos de la farmacia al kiosco de recolección en Tulum.',m:'kiosk.jpg',h:'delivery.html',b:'Simi Delivery'},
+ {km:10,l:'Zero G Flight · Cerca de 10 km',t:'Vuelo parabólico',d:'Un avión en trayectoria parabólica genera segundos de microgravedad para validar nuestros experimentos.',m:'probe.png',ct:1,h:'ruta.html#zerog',b:'Ver campaña'},
+ {km:30,l:'ASTRA · Estratósfera',t:'Misión estratosférica',d:'Nuestra primera carga útil viajó a la estratósfera en un globo de gran altitud y capturó la curvatura de la Tierra.',m:'plush.jpg',h:'ruta.html',b:'Ruta al espacio'},
+ {km:100,l:'ASTRA · Línea de Kármán',t:'La frontera del espacio',d:'A 100 km comienza convencionalmente el espacio. El siguiente horizonte del programa: cruzarla con un vehículo propio.',m:'rocket.jpg',h:'ruta.html',b:'Ruta al espacio'},
+ {km:400,l:'ASTRA · Órbita baja',t:'Laboratorio en órbita',d:'La altitud de la Estación Espacial Internacional. Aquí queremos operar un CubeSat como laboratorio propio.',m:'probe.png',ct:1,h:'programas.html#astra',b:'Programa ASTRA'}];
+const PK=[0,.16,.36,.56,.76,.96],KM=[0,.12,10,30,100,400];
+$('#cards').innerHTML=`<article class="on"><span class="label">Desliza para ascender</span><h2 style="font-size:clamp(34px,4.6vw,64px)">De la superficie a la órbita</h2><p>Cada programa de SimiSpace opera a una altitud distinta. Recorre el camino de la Tierra al espacio.</p></article>`+ST.map(s=>`<article><div class="thumb"><img src="m/${s.m}" alt="" loading="lazy"${s.ct?' class="ct"':''}></div><span class="label">${s.l}</span><h2>${s.t}</h2><p>${s.d}</p><a class="tlink" href="${s.h}">${s.b}</a></article>`).join('');
+const cards=[...document.querySelectorAll('#cards article')].slice(1),intro=document.querySelector('#cards article');
+/* altitude scale: log-ish so every stop gets room */
+const pos=k=>Math.log10(1+k*10)/Math.log10(4001)*100;
+$('#ticks').innerHTML=[['Superficie',0],['10 km',10],['30 km',30],['100 km',100],['400 km',400]].map(([t,k])=>`<span style="bottom:${pos(k)}%">${t}</span>`).join('');
+const ticks=[...document.querySelectorAll('#ticks span')];
+const lerp=(a,b,t)=>a+(b-a)*t,hex=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16));
+const mix=(a,b,t)=>{const A=hex(a),B=hex(b);return`rgb(${A.map((v,i)=>Math.round(lerp(v,B[i],t))).join(',')})`};
+const SKY=[['#3a7fd0','#b9d8f2'],['#2a62b8','#8fbbe8'],['#0d2a66','#3f78c4'],['#03091c','#0f2b63'],['#000','#05122e'],['#000','#020814']];
+const GR=[['#3b5a3e','#16271a'],['#2f4d3a','#0f1f16'],['#24465a','#0b1a26'],['#1e5aa0','#08223f'],['#2a6fc0','#061a36'],['#2c74c8','#04142b']];
+function altAt(p){for(let i=1;i<PK.length;i++)if(p<=PK[i]){let t=(p-PK[i-1])/(PK[i]-PK[i-1]);t=t*t*(3-2*t);return{km:lerp(KM[i-1],KM[i],t),seg:i-1,t}}return{km:400,seg:4,t:1}}
+let last=-1;
+function update(){const r=sec.getBoundingClientRect(),h=sec.offsetHeight-innerHeight;const p=Math.min(1,Math.max(0,-r.top/h));if(Math.abs(p-last)<.0005)return;last=p;
+ const {km,seg,t}=altAt(p);
+ const S=stick.style;S.setProperty('--s1',mix(SKY[seg][0],SKY[seg+1][0],t));S.setProperty('--s2',mix(SKY[seg][1],SKY[seg+1][1],t));
+ S.setProperty('--e1',mix(GR[seg][0],GR[seg+1][0],t));S.setProperty('--e2',mix(GR[seg][1],GR[seg+1][1],t));
+ const c=pos(km)/100;S.setProperty('--ew',lerp(420,150,c)+'vw');S.setProperty('--et',lerp(78,74,c)+'%');
+ S.setProperty('--ag',Math.min(.55,Math.max(0,(km-8)/60)).toFixed(3));S.setProperty('--st',Math.min(1,Math.max(0,(km-15)/60)).toFixed(3));
+ S.setProperty('--p',pos(km)+'%');
+ $('#km').textContent=km<1?Math.round(km*1000):km<10?km.toFixed(1):Math.round(km);$('#unit').textContent=km<1?'Metros':'Kilómetros';
+ const idx=p<PK[1]*.5?-1:Math.min(4,ST.findIndex((s,i)=>i===4||p<(PK[i+1]+PK[i+2])/2));
+ cards.forEach((a,i)=>a.classList.toggle('on',i===idx));intro.classList.toggle('on',idx<0);ticks.forEach((tk,i)=>tk.classList.toggle('on',i===Math.max(0,idx)));
+}
+/* stars */
+const cv=$('#stars'),cx=cv.getContext('2d');let SS=[];
+function rs(){cv.width=stick.clientWidth;cv.height=stick.clientHeight;SS=Array.from({length:Math.round(cv.width*cv.height/5000)},()=>[Math.random()*cv.width,Math.random()*cv.height*.8,Math.random()*1.3+.2,Math.random()]);
+ cx.clearRect(0,0,cv.width,cv.height);SS.forEach(([x,y,r,a])=>{cx.globalAlpha=.3+a*.7;cx.fillStyle='#fff';cx.fillRect(x,y,r,r)})}
+rs();addEventListener('resize',()=>{rs();last=-1;update()});
+let ticking=false;addEventListener('scroll',()=>{if(!ticking){ticking=true;requestAnimationFrame(()=>{ticking=false;update()})}},{passive:true});update();
+}
+</script>
+</main>
 </body>
 </html>
