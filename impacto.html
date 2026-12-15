@@ -20,7 +20,7 @@
 
 <section class="feat" style="border-top:0;padding-top:76px;min-height:100svh">
 <div class="txt"><span class="label" style="animation:up 1s both">NOVA · Educación</span><h1 style="animation:up 1s .1s both;margin-bottom:22px">Impacto</h1><p class="lead" style="animation:up 1s .2s both">Con Fundación Dr. Simi acercamos la ciencia y la exploración espacial a niñas y niños de comunidades de bajos recursos.</p></div>
-<div class="pic"><img src="m/spaceu.jpg" alt="Becarios de SimiSpace en Space Center Houston" style="object-position:50% 40%"></div>
+<div class="pic"><img src="m/spaceu.jpg" width="550" height="900" alt="Becarios de SimiSpace en Space Center Houston"></div>
 </section>
 
 <style>
@@ -28,10 +28,9 @@
 .big b{font:700 clamp(96px,16vw,220px)/.85 var(--head)}
 .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,3vw,40px) clamp(16px,2vw,28px);margin-top:64px}
 .grid figure{margin:0}
-.grid .im{position:relative;aspect-ratio:4/5;background:#0b0c10;overflow:hidden}
-.grid .wide{grid-column:span 2}.grid .wide .im{aspect-ratio:16/10}
-.grid img,.grid video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1.4s cubic-bezier(.2,.7,.2,1)}
-.grid figure:hover img,.grid figure:hover video{transform:scale(1.03)}
+.grid{align-items:start}
+.grid .im{position:relative;background:#0b0c10;overflow:hidden}
+.grid img,.grid video{display:block;width:100%;height:auto}
 .grid figcaption{padding-top:16px}
 .grid figcaption strong{display:block;font:700 16px/1.25 var(--head);text-transform:uppercase;margin-bottom:6px}
 .grid figcaption span{color:var(--mut);font-size:15px}
