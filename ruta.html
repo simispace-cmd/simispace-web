@@ -4,112 +4,108 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Ruta al espacio · SimiSpace</title>
-<meta name="claude:search" content="Página de la ruta al espacio de SimiSpace: línea de avance interactiva del programa ASTRA, de la estratósfera al cohete propio, y la próxima misión Zero G Flight con un diagrama animado de vuelo parabólico.">
+<meta name="description" content="Ruta al espacio de SimiSpace: de la misión estratosférica al cohete propio, y la campaña Zero G Flight.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="site.css">
 </head>
 <body class="sub">
 <script src="chrome.js"></script>
 
-<section class="phero">
+<section class="panel short">
 <video src="m/simirocket.mp4" poster="m/simirocket.jpg" autoplay muted loop playsinline></video>
 <div class="sh"></div>
-<div class="wrap"><p class="kick" style="animation:up 1s both"><img src="m/p_astra.png" alt="">Programa ASTRA</p><h1>Nuestra ruta al espacio</h1><p class="lead">Primero llevamos a Dr. Simi a la estratósfera. Hoy construimos nuestra propia electrónica de vuelo. El destino es la órbita.</p></div>
+<div class="wrap"><span class="label">ASTRA · Vehículos y aviónica</span><h1>Ruta al espacio</h1><p class="lead">Un desarrollo por fases: cada misión valida la tecnología de la siguiente, de la estratósfera a la órbita.</p></div>
 </section>
 
 <style>
-.track{position:relative;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
-.track::before{content:"";position:absolute;left:0;right:0;top:27px;height:2px;background:linear-gradient(90deg,var(--astra) var(--p,25%),var(--line) var(--p,25%))}
-.stage{position:relative;display:flex;flex-direction:column;gap:10px;padding:0;border:0;background:none;text-align:left}
-.stage .dot{width:56px;height:56px;border-radius:50%;display:grid;place-items:center;background:var(--bg);border:2px solid var(--line);font:700 15px Unbounded,sans-serif;transition:all .3s}
-.stage.done .dot{border-color:var(--astra);background:var(--astra);color:#120826}
-.stage.now .dot{border-color:var(--astra);box-shadow:0 0 0 6px rgba(176,124,255,.2)}
-.stage b{font:700 15px Unbounded,sans-serif}
-.stage small{color:var(--mut);font-size:13px}
-.stage[aria-pressed=true] b{color:var(--astra)}
-.stage[aria-pressed=true] .dot{transform:scale(1.1)}
-.show{display:grid;grid-template-columns:1fr 1fr;gap:clamp(20px,4vw,56px);align-items:center;margin-top:48px}
-.show .pic{position:relative;aspect-ratio:4/3;border-radius:4px;overflow:hidden;background:radial-gradient(circle at 50% 40%,#2a1f55,#08061a)}
-.show .pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;animation:fade .6s ease both}
-.show .pic img.ct{object-fit:contain;padding:8%}
-.show h3{font-size:clamp(24px,3vw,36px);margin-bottom:14px}
-.badge{display:inline-block;margin-bottom:16px;padding:4px 12px;border-radius:999px;font-size:13px;font-weight:600;border:1px solid var(--astra);color:var(--astra)}
-.arrows{display:flex;gap:10px;margin-top:26px}
-.arrows button{width:48px;height:48px;border:1px solid var(--line);border-radius:50%;background:none;font-size:18px}
-.arrows button:hover{border-color:var(--astra)}
-@media(max-width:860px){.show{grid-template-columns:1fr}.track{gap:4px}.stage small,.stage b{display:none}.stage .dot{width:44px;height:44px;font-size:13px}.track::before{top:21px}}
+.phases{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.phases button{position:relative;display:flex;flex-direction:column;gap:8px;padding:26px 20px 24px 0;border:0;background:none;text-align:left}
+.phases button:not(:first-child){padding-left:20px;border-left:1px solid var(--line)}
+.phases button::before{content:"";position:absolute;left:0;right:0;top:-1px;height:2px;background:#fff;transform:scaleX(0);transform-origin:left;transition:transform .5s}
+.phases button[aria-pressed=true]::before{transform:none}
+.phases b{font:600 12px/1 Barlow,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--mut)}
+.phases strong{font:700 15px/1.25 var(--head);text-transform:uppercase;color:#c9ccd2}
+.phases small{font:600 11px/1 Barlow,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--mut)}
+.phases .ok small{color:#fff}
+.phases button[aria-pressed=true] strong{color:#fff}
+.detail{display:grid;grid-template-columns:1.2fr 1fr;gap:clamp(28px,5vw,80px);align-items:center;margin-top:64px}
+.detail .pic{position:relative;aspect-ratio:4/3;background:#0b0c10;overflow:hidden}
+.detail .pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;animation:fade .7s ease both}
+.detail .pic img.ct{object-fit:contain;padding:8%}
+.ctl{display:flex;gap:10px;margin-top:32px}
+.ctl button{width:50px;height:50px;border:1px solid var(--line);background:none}
+.ctl button:hover{border-color:#fff}
+@media(max-width:860px){.phases{grid-template-columns:repeat(5,minmax(0,1fr))}.phases strong,.phases small{display:none}.phases button{padding:20px 0!important;align-items:center}.detail{grid-template-columns:1fr}}
 </style>
-<section class="sec" style="padding-top:40px">
+<section class="sec">
 <div class="wrap">
-<div class="track rv" id="track"></div>
-<div class="show rv">
+<div class="two rv" style="margin-bottom:56px"><h2>Fases del programa</h2><p class="lead">Selecciona una fase para ver su estado y objetivo.</p></div>
+<div class="phases rv" id="phases"></div>
+<div class="detail rv">
 <div class="pic" id="spic"></div>
-<div><span class="badge" id="sbadge"></span><h3 id="stitle"></h3><p class="lead" id="sdesc"></p>
-<div class="arrows"><button id="prev" aria-label="Etapa anterior">←</button><button id="nxt" aria-label="Etapa siguiente">→</button></div></div>
+<div><span class="label" id="sstat"></span><h2 id="stitle"></h2><p class="lead" id="sdesc" style="margin-top:20px"></p>
+<div class="ctl"><button id="prev" aria-label="Fase anterior"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M11 3L5 9l6 6"/></svg></button><button id="nxt" aria-label="Fase siguiente"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M7 3l6 6-6 6"/></svg></button></div></div>
 </div>
 </div>
 </section>
 
 <style>
-#zerog{position:relative;overflow:hidden}
-#zerog .orb{position:absolute;right:-12vw;top:50%;width:min(70vw,760px);aspect-ratio:1;transform:translateY(-50%);border-radius:50%;background:radial-gradient(circle at 35% 35%,rgba(176,124,255,.35),rgba(47,140,255,.08) 55%,transparent 70%)}
-.parab{position:relative;margin-top:40px;border:1px solid var(--line);border-radius:4px;background:rgba(10,15,34,.6);padding:24px}
-.parab svg{width:100%;height:auto;display:block}
-.parab text{font-family:Inter,sans-serif;font-size:14px;fill:#a7adc2}
-.chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
-.chips span{display:flex;align-items:center;gap:8px;padding:8px 14px;border:1px solid var(--line);border-radius:999px;font-size:14px;font-weight:600}
-.chips img{width:22px;height:22px}
+.parab{margin-top:56px;border:1px solid var(--line);padding:clamp(16px,3vw,32px)}
+.parab svg{display:block;width:100%;height:auto}
+.parab text{font:600 11px Barlow,sans-serif;letter-spacing:.14em;text-transform:uppercase;fill:#9ca1ab}
+.payloads{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--line);margin-top:40px}
+.payloads div{padding:24px 20px 0 0}
+.payloads div:not(:first-child){padding-left:20px;border-left:1px solid var(--line)}
+.payloads strong{display:block;font:700 15px/1.25 var(--head);text-transform:uppercase;margin-bottom:6px}
+.payloads span{color:var(--mut);font-size:15px}
+@media(max-width:760px){.payloads{grid-template-columns:1fr}.payloads div{padding:20px 0!important;border-left:0!important;border-bottom:1px solid var(--line)}}
 </style>
-<section id="zerog" class="sec dark2">
-<div class="orb" aria-hidden="true"></div>
-<div class="wrap" style="position:relative">
-<div class="split rv">
-<div><p class="kick">Próxima misión</p><h2>Zero G Flight</h2></div>
-<p class="lead">Estamos preparando experimentos para volar en microgravedad durante vuelos parabólicos: una forma de probar en ingravidez lo que después queremos llevar al espacio.</p>
-</div>
+<section class="sec alt rule">
+<div class="wrap">
+<div class="two rv"><div><span class="label">Próxima campaña</span><h2>Zero G Flight</h2></div><p class="lead">Validación de nuestros desarrollos en condiciones de microgravedad mediante vuelos parabólicos, como paso previo a su operación en el espacio.</p></div>
 <div class="parab rv">
-<svg viewBox="0 0 1000 260" aria-label="Diagrama de un vuelo parabólico: subida, ingravidez en la cima y bajada">
-<path d="M40 230 L200 230 C 320 230, 360 40, 500 40 S 680 230, 800 230 L960 230" fill="none" stroke="#2b3354" stroke-width="3"/>
-<path id="parabp" d="M40 230 L200 230 C 320 230, 360 40, 500 40 S 680 230, 800 230 L960 230" fill="none" stroke="#b07cff" stroke-width="3"/>
-<rect x="390" y="20" width="220" height="60" rx="30" fill="#b07cff" fill-opacity=".12" stroke="#b07cff" stroke-dasharray="4 6"/>
-<text x="500" y="105" text-anchor="middle" style="fill:#f3f4f8;font-weight:600">Ingravidez</text>
-<text x="230" y="215">Subida</text><text x="730" y="215">Bajada</text>
-<g id="pball"><circle r="14" fill="#04060f" stroke="#f3f4f8" stroke-width="2"/><path d="M-8 0h16M0 -8v16" stroke="#f3f4f8" stroke-width="2"/></g>
+<svg viewBox="0 0 1000 250" aria-label="Esquema de un vuelo parabólico: ascenso, microgravedad y descenso">
+<path d="M30 220H970" stroke="#fff" stroke-opacity=".2"/>
+<path id="pp0" d="M40 210 L200 210 C 320 210, 360 50, 500 50 S 680 210, 800 210 L960 210" fill="none" stroke="#fff" stroke-opacity=".25" stroke-width="1.5" stroke-dasharray="3 6"/>
+<path id="parabp" d="M40 210 L200 210 C 320 210, 360 50, 500 50 S 680 210, 800 210 L960 210" fill="none" stroke="#fff" stroke-width="1.5"/>
+<path d="M405 30V70M595 30V70" stroke="#fff" stroke-opacity=".5"/><path d="M405 40H595" stroke="#fff" stroke-opacity=".5" stroke-dasharray="2 4"/>
+<text x="500" y="26" text-anchor="middle" style="fill:#fff">Microgravedad</text>
+<text x="290" y="200">Ascenso</text><text x="650" y="200">Descenso</text>
+<g id="pball"><path d="M-12 0L10 -3L14 0L10 3Z" fill="#fff"/><path d="M-4 0L-8 -8M-4 0L-8 8" stroke="#fff" stroke-width="1.5"/></g>
 </svg>
-<div class="chips"><span><img src="m/p_vitalis.png" alt="">Experimentos de salud</span><span><img src="m/p_astra.png" alt="">Computadora de vuelo</span><span><img src="m/p_vitalis.png" alt="">Biorreactor de espirulina</span></div>
+<div class="payloads">
+<div><strong>Ciencias de la vida</strong><span>Experimentos biomédicos del programa VITALIS.</span></div>
+<div><strong>Aviónica</strong><span>Computadora de vuelo de desarrollo propio.</span></div>
+<div><strong>Biotecnología</strong><span>Biorreactor de espirulina.</span></div>
+</div>
 </div>
 </div>
 </section>
 
-<section class="sec"><div class="wrap"><div class="next rv">
-<a href="programas.html#astra"><img src="m/fc.png" alt="" style="object-fit:contain;background:#0d1433"><div><b>Más de ASTRA</b><span>Computadora de vuelo y sonda SIMI HAB.</span><br><em>Ver →</em></div></a>
-<a href="delivery.html"><video src="m/kiosk.mp4" poster="m/kiosk.jpg" autoplay muted loop playsinline></video><div><b>Simi Delivery</b><span>Medicinas por dron en Tulum.</span><br><em>Ver →</em></div></a>
-<a href="impacto.html"><img src="m/spaceu.jpg" alt=""><div><b>Impacto</b><span>145 niñas y niños becados.</span><br><em>Ver →</em></div></a>
-</div></div></section>
+<a class="nextp" href="impacto.html"><img src="m/spaceu.jpg" alt="" style="object-position:50% 40%"><div class="wrap"><span class="label">Siguiente</span><h2>Impacto</h2><span class="tlink" style="align-self:flex-start">Ver página</span></div></a>
 
 <script>
 {
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
-const RT=[{t:'Estratósfera',s:'Logrado',d:'Dr. Simi viajó en nuestra sonda hasta la estratósfera y nos regaló esta foto, con la curvatura de la Tierra de fondo.',m:'plush.jpg'},
- {t:'Computadora de vuelo',s:'En curso',d:'Diseñamos nuestra propia electrónica para enviar datos desde el aire hasta tierra.',m:'fc.png',ct:1},
- {t:'Microgravedad',s:'Próximo',d:'Volaremos nuestros desarrollos en vuelos parabólicos para probarlos sin gravedad.',m:'probe.png',ct:1},
- {t:'CubeSat',s:'Visión',d:'Un pequeño satélite que funcione como laboratorio en órbita.',m:'probe.png',ct:1},
- {t:'Cohete propio',s:'Visión',d:'Un cohete hecho en México que lleve nuestros experimentos al espacio.',m:'rocket.jpg'}];
-const NOW=1;let cur=0;
-$('#track').innerHTML=RT.map((r,i)=>`<button class="stage ${i<NOW?'done':i===NOW?'now':''}" data-i="${i}" aria-pressed="false"><span class="dot">${i<NOW?'✓':i+1}</span><b>${r.t}</b><small>${r.s}</small></button>`).join('');
-$('#track').style.setProperty('--p',(NOW/(RT.length-1)*100)+'%');
-function stage(i){cur=(i+RT.length)%RT.length;const r=RT[cur];$$('.stage').forEach((b,j)=>b.setAttribute('aria-pressed',j===cur));$('#sbadge').textContent=r.s;$('#stitle').textContent=r.t;$('#sdesc').textContent=r.d;
- $('#spic').innerHTML=`<img src="m/${r.m}" alt="${r.t}" class="${r.ct?'ct':''}">`}
-$('#track').onclick=e=>{const b=e.target.closest('.stage');if(b)stage(+b.dataset.i)};
-$('#prev').onclick=()=>stage(cur-1);$('#nxt').onclick=()=>stage(cur+1);
-addEventListener('keydown',e=>{if(e.key==='ArrowRight')stage(cur+1);if(e.key==='ArrowLeft')stage(cur-1)});
-stage(0);
+const RT=[{t:'Misión estratosférica',s:'Completada',d:'Primera carga útil de SimiSpace llevada a la estratósfera a bordo de un globo de gran altitud.',m:'plush.jpg',ok:1},
+ {t:'Computadora de vuelo',s:'En desarrollo',d:'Aviónica de diseño propio para adquisición de datos, telemetría y control de vuelo.',m:'fc.png',ct:1},
+ {t:'Vuelo en microgravedad',s:'Próxima',d:'Validación de cargas útiles y experimentos en vuelos parabólicos.',m:'probe.png',ct:1},
+ {t:'CubeSat',s:'Planeada',d:'Pequeño satélite concebido como laboratorio en órbita.',m:'probe.png',ct:1},
+ {t:'Cohete propio',s:'Planeada',d:'Vehículo de lanzamiento de desarrollo mexicano para nuestras cargas útiles.',m:'rocket.jpg'}];
+let cur=0;
+$('#phases').innerHTML=RT.map((r,i)=>`<button data-i="${i}" class="${r.ok?'ok':''}" aria-pressed="false"><b>Fase ${i+1}</b><strong>${r.t}</strong><small>${r.s}</small></button>`).join('');
+function show(i){cur=(i+RT.length)%RT.length;const r=RT[cur];$$('#phases button').forEach((b,j)=>b.setAttribute('aria-pressed',j===cur));
+ $('#sstat').textContent=`Fase ${cur+1} · ${r.s}`;$('#stitle').textContent=r.t;$('#sdesc').textContent=r.d;$('#spic').innerHTML=`<img src="m/${r.m}" alt="${r.t}" class="${r.ct?'ct':''}">`}
+$('#phases').onclick=e=>{const b=e.target.closest('button');if(b)show(+b.dataset.i)};
+$('#prev').onclick=()=>show(cur-1);$('#nxt').onclick=()=>show(cur+1);
+show(0);
 const pp=$('#parabp'),pb=$('#pball'),PL=pp.getTotalLength();pp.style.strokeDasharray=PL;
-let pk=0,pon=false;new IntersectionObserver(es=>{pon=es[0].isIntersecting},{threshold:.3}).observe($('.parab'));
-function pl(){if(pon&&!RM)pk=(pk+.0025)%1.15;const k=RM?.5:Math.min(1,pk);const p=pp.getPointAtLength(PL*k);pb.setAttribute('transform',`translate(${p.x} ${p.y})`);pp.style.strokeDashoffset=PL*(1-k);requestAnimationFrame(pl)}
-requestAnimationFrame(pl);
+let pk=0,on=false;new IntersectionObserver(es=>{on=es[0].isIntersecting},{threshold:.3}).observe($('.parab'));
+function step(){if(on&&!RM)pk=(pk+.002)%1.2;const k=RM?.5:Math.min(1,pk);const p=pp.getPointAtLength(PL*k),q=pp.getPointAtLength(Math.min(PL,PL*k+1));
+ pb.setAttribute('transform',`translate(${p.x} ${p.y}) rotate(${Math.atan2(q.y-p.y,q.x-p.x)*57.3})`);pp.style.strokeDashoffset=PL*(1-k);requestAnimationFrame(step)}
+requestAnimationFrame(step);
 }
 </script>
 </body>

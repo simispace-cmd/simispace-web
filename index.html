@@ -4,128 +4,107 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>SimiSpace</title>
-<meta name="claude:search" content="Sitio web de difusión de SimiSpace, el programa espacial de Farmacias Similares, al estilo de las páginas de empresas del sector espacial. Tiene varias páginas navegables (inicio, programas, entregas por dron, ruta al espacio, impacto y contacto) con parches de misión, videos, fotos reales y un diagrama interactivo de rayos X del kiosco de entrega. Fondo espacial oscuro y secciones a pantalla completa.">
+<meta name="description" content="SimiSpace es el programa espacial de Farmacias Similares: sistemas aéreos, vehículos espaciales, ciencias de la vida y educación desde México.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700&family=Jost:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="site.css">
 </head>
 <body>
 <script src="chrome.js"></script>
 
 <style>
-#top{position:relative;height:100svh;min-height:620px;display:flex;align-items:flex-end;overflow:hidden}
-#top video,#top .sh{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-#top .sh{background:linear-gradient(0deg,var(--bg) 0%,rgba(4,6,15,.6) 38%,rgba(4,6,15,.15) 70%,rgba(4,6,15,.5) 100%)}
-#top .wrap{position:relative;width:100%;padding-bottom:clamp(48px,10vh,110px)}
-.rot{display:grid;margin:0 0 22px;font-family:'Century Gothic',CenturyGothic,Jost,'Futura',sans-serif;font-weight:700;text-transform:uppercase;letter-spacing:-.01em;line-height:.98;font-size:clamp(34px,6vw,84px);max-width:16ch}
-.rot span{grid-area:1/1;align-self:end;opacity:0;transform:translateY(24px);transition:opacity .9s ease,transform .9s cubic-bezier(.2,.8,.2,1)}
-.rot span.on{opacity:1;transform:none}
-.rot span.off{transform:translateY(-24px)}
-#top .lead{margin-bottom:32px;animation:up 1.1s .2s cubic-bezier(.2,.8,.2,1) both}
-#top .btn{animation:up 1.1s .35s cubic-bezier(.2,.8,.2,1) both}
-.dots{display:flex;gap:8px;margin-bottom:26px}
-.dots i{width:28px;height:3px;background:rgba(255,255,255,.25);overflow:hidden;position:relative}
-.dots i.on::after{content:"";position:absolute;inset:0;background:#fff;transform-origin:left;animation:bar 6s linear both}
-@keyframes bar{from{transform:scaleX(0)}to{transform:scaleX(1)}}
-.scrollcue{position:absolute;left:50%;bottom:22px;width:22px;height:36px;border:2px solid rgba(255,255,255,.5);border-radius:12px;transform:translateX(-50%)}
-.scrollcue::after{content:"";position:absolute;left:50%;top:7px;width:4px;height:8px;margin-left:-2px;border-radius:2px;background:#fff;animation:cue 1.8s infinite}
-@keyframes cue{to{transform:translateY(12px);opacity:0}}
+#top .rot{display:grid;max-width:15ch;margin-bottom:24px;font-size:clamp(36px,6vw,84px)}
+#top .rot span{grid-area:1/1;align-self:end;opacity:0;transition:opacity 1.2s ease}
+#top .rot span.on{opacity:1}
+#top .wrap>*{animation:up 1.1s cubic-bezier(.2,.7,.2,1) both}
+#top .wrap>*:nth-child(2){animation-delay:.15s}#top .wrap>*:nth-child(3){animation-delay:.3s}
 </style>
-<section id="top">
+<section class="panel" id="top">
 <video src="m/simirocket.mp4" poster="m/simirocket.jpg" autoplay muted loop playsinline></video>
 <div class="sh"></div>
 <div class="wrap">
-<h1 class="rot" id="rot" aria-live="polite"><span class="on">Somos la ventana de México y Latinoamérica al espacio</span><span>Una farmacia con programa espacial</span></h1>
-<div class="dots" aria-hidden="true"><i class="on"></i><i></i></div>
-<p class="lead">SimiSpace es la división espacial de Farmacias Similares. Desde 2022 llevamos ciencia, tecnología y salud de México hacia el espacio, y de regreso a la gente.</p>
-<a class="btn" href="programas.html">Conoce nuestros programas <span aria-hidden="true">→</span></a>
-</div>
-<span class="scrollcue" aria-hidden="true"></span>
-</section>
-
-<style>
-#cifras{border-block:1px solid var(--line)}
-#cifras .wrap{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
-#cifras .wrap>div{padding:34px 20px;border-left:1px solid var(--line)}
-#cifras .wrap>div:first-child{border-left:0;padding-left:0}
-#cifras b{display:block;font:700 clamp(32px,4.4vw,56px)/1 Unbounded,sans-serif}
-#cifras span{display:block;margin-top:10px;color:var(--mut);font-size:15px;line-height:1.4}
-@media(max-width:760px){#cifras .wrap{grid-template-columns:1fr 1fr}#cifras .wrap>div{border-left:0;padding:26px 0;border-top:1px solid var(--line)}#cifras .wrap>div:nth-child(-n+2){border-top:0}}
-</style>
-<section id="cifras" aria-label="SimiSpace en cifras">
-<div class="wrap">
-<div><b data-n="2022">2022</b><span>Año en que nace SimiSpace</span></div>
-<div><b data-n="4">4</b><span>Programas: aire, cohetes, salud y educación</span></div>
-<div><b data-n="145">145</b><span>Niñas y niños becados a Space Center Houston</span></div>
-<div><b>Tulum</b><span>Primera ciudad con entregas por dron</span></div>
+<h1 class="rot" id="rot"><span class="on">Somos la ventana de México y Latinoamérica al espacio</span><span aria-hidden="true">Una farmacia con programa espacial</span></h1>
+<p class="lead">SimiSpace es la división espacial de Farmacias Similares. Desde 2022 desarrollamos tecnología aeroespacial con aplicación directa en la salud y el bienestar de las personas.</p>
+<div><a class="btn" href="programas.html">Nuestros programas</a></div>
 </div>
 </section>
 
 <style>
-#prog .head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:24px;margin-bottom:48px}
-.pgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
-.pgrid a{position:relative;display:flex;flex-direction:column;gap:10px;padding:28px 22px 24px;background:var(--bg2);border:1px solid var(--line);border-radius:4px;text-decoration:none;overflow:hidden;transition:border-color .3s,transform .4s cubic-bezier(.2,.8,.2,1)}
-.pgrid a::before{content:"";position:absolute;inset:auto -30% -70% -30%;height:80%;background:radial-gradient(closest-side,var(--c),transparent);opacity:.18;transition:opacity .4s}
-.pgrid a:hover{border-color:var(--c);transform:translateY(-6px)}
-.pgrid a:hover::before{opacity:.38}
-.pgrid img{width:120px;height:120px;object-fit:contain;margin-bottom:10px;filter:drop-shadow(0 10px 22px rgba(0,0,0,.6));transition:transform .6s cubic-bezier(.2,.8,.2,1)}
-.pgrid a:hover img{transform:rotate(-6deg) scale(1.06)}
-.pgrid b{font:700 20px Unbounded,sans-serif;color:var(--c)}
-.pgrid span{color:var(--mut);font-size:15px;line-height:1.45}
-.pgrid em{font-style:normal;margin-top:auto;padding-top:10px;font-weight:600;font-size:14px}
-@media(max-width:960px){.pgrid{grid-template-columns:1fr 1fr}}
-@media(max-width:520px){.pgrid{grid-template-columns:1fr}}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-bottom:1px solid var(--line)}
+.stats div{padding:44px 28px 40px 0;border-right:1px solid var(--line)}
+.stats div:not(:first-child){padding-left:28px}
+.stats div:last-child{border-right:0}
+.stats b{display:block;font:700 clamp(38px,4.6vw,64px)/1 var(--head)}
+.stats span{display:block;margin-top:12px;color:var(--mut);font-size:15px;line-height:1.45;max-width:24ch}
+@media(max-width:760px){.stats{grid-template-columns:1fr 1fr}.stats div{padding:30px 16px 28px 0!important;border-right:0;border-bottom:1px solid var(--line)}.stats div:nth-child(even){padding-left:16px!important;border-left:1px solid var(--line)}}
 </style>
-<section id="prog" class="sec">
-<div class="wrap">
-<div class="head rv"><h2>Cuatro programas,<br>una misión</h2><p class="lead">Cada programa tiene su parche de misión y su propio frente de trabajo.</p></div>
-<div class="pgrid rv">
-<a href="programas.html#aeris" style="--c:var(--aeris)"><img src="m/p_aeris.png" alt=""><b>AERIS</b><span>Drones para entregar medicinas, reforestar y cuidar el entorno.</span><em>Explorar →</em></a>
-<a href="programas.html#astra" style="--c:var(--astra)"><img src="m/p_astra.png" alt=""><b>ASTRA</b><span>Cohetes, sondas y electrónica de vuelo hechos en casa.</span><em>Explorar →</em></a>
-<a href="programas.html#vitalis" style="--c:var(--vitalis)"><img src="m/p_vitalis.png" alt=""><b>VITALIS</b><span>Biomedicina y biotecnología inspiradas en el espacio.</span><em>Explorar →</em></a>
-<a href="programas.html#nova" style="--c:var(--nova)"><img src="m/p_nova.png" alt=""><b>NOVA</b><span>Educación y divulgación para la siguiente generación.</span><em>Explorar →</em></a>
+<section aria-label="SimiSpace en cifras"><div class="wrap stats">
+<div><b data-n="2022">2022</b><span>Año de fundación</span></div>
+<div><b data-n="4">4</b><span>Programas de desarrollo</span></div>
+<div><b data-n="145">145</b><span>Becarios en Space Center Houston</span></div>
+<div><b>Tulum</b><span>Primera operación de entrega con drones</span></div>
+</div></section>
+
+<section class="feat">
+<div class="txt rv">
+<span class="label">AERIS · Logística aérea</span>
+<h2>Simi Delivery</h2>
+<p class="lead">Entrega de medicamentos con drones autónomos, desde la farmacia hasta un kiosco de recolección alimentado con energía solar. En operación en Tulum.</p>
+<div><a class="btn" href="delivery.html">Conocer más</a></div>
 </div>
-</div>
+<div class="pic" style="background:radial-gradient(70% 60% at 50% 55%,#14203d,#0b0c10)"><img class="ct" src="m/kiosko.png" alt="Kiosco de recolección de SimiSpace con paneles solares y plataforma para dron"></div>
 </section>
 
-<style>
-#estrato{position:relative;min-height:90svh;display:flex;align-items:center;overflow:hidden}
-#estrato img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 40%;transform:scale(1.1);will-change:transform}
-#estrato .sh{position:absolute;inset:0;background:linear-gradient(90deg,rgba(4,6,15,.9),rgba(4,6,15,.3) 60%,transparent)}
-#estrato .wrap{position:relative;width:100%}
-#estrato h2{font-size:clamp(34px,6vw,76px);max-width:12ch;margin-bottom:20px}
-#estrato .lead{margin-bottom:28px}
-</style>
-<section id="estrato">
-<img src="m/plush.jpg" alt="Dr. Simi astronauta en la estratósfera, con la curvatura de la Tierra al fondo" id="para">
+<section class="panel">
+<img src="m/plush.jpg" alt="Dr. Simi en la estratósfera durante la misión de globo de SimiSpace" style="object-position:50% 35%">
 <div class="sh"></div>
 <div class="wrap rv">
-<h2>Dr. Simi ya vio la curvatura de la Tierra</h2>
-<p class="lead">Foto real de nuestra sonda estratosférica. Fue el primer paso de SimiSpace, y la prueba de que desde México se puede llegar muy alto.</p>
-<a class="btn" href="ruta.html">Ver la ruta al espacio <span aria-hidden="true">→</span></a>
+<span class="label">ASTRA · Misión estratosférica</span>
+<h2>Primer vuelo a la estratósfera</h2>
+<p class="lead">Nuestra primera carga útil alcanzó la estratósfera a bordo de un globo de gran altitud. Es el punto de partida de una ruta que termina en órbita.</p>
+<a class="btn" href="ruta.html">Ruta al espacio</a>
 </div>
 </section>
 
+<style>
+.progs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--line);margin-top:56px}
+.progs a{display:flex;flex-direction:column;gap:14px;padding:40px 28px 36px;border-right:1px solid var(--line);text-decoration:none;transition:background .3s}
+.progs a:first-child{padding-left:0}
+.progs a:last-child{border-right:0}
+.progs a:hover{background:rgba(255,255,255,.03)}
+.progs img{width:96px;height:96px;object-fit:contain;margin-bottom:12px;transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+.progs a:hover img{transform:translateY(-4px)}
+.progs p{color:var(--mut);font-size:15px;line-height:1.5}
+.progs .tlink{margin-top:auto;align-self:flex-start}
+@media(max-width:960px){.progs{grid-template-columns:1fr 1fr}.progs a{padding:32px 20px!important;border-bottom:1px solid var(--line)}.progs a:nth-child(2){border-right:0}}
+@media(max-width:520px){.progs{grid-template-columns:1fr}.progs a{border-right:0}}
+</style>
 <section class="sec">
 <div class="wrap">
-<h2 class="rv" style="margin-bottom:40px">Sigue explorando</h2>
-<div class="next rv">
-<a href="delivery.html"><video src="m/kiosk.mp4" poster="m/kiosk.jpg" autoplay muted loop playsinline></video><div><b>Simi Delivery</b><span>Medicinas por dron y un kiosco que funciona con el sol.</span><br><em>Ver cómo funciona →</em></div></a>
-<a href="ruta.html"><img src="m/rocket.jpg" alt=""><div><b>Ruta al espacio</b><span>De la estratósfera a la órbita, paso a paso.</span><br><em>Ver la ruta →</em></div></a>
-<a href="impacto.html"><img src="m/spaceu.jpg" alt=""><div><b>Impacto</b><span>145 niñas y niños becados y contando.</span><br><em>Conocer más →</em></div></a>
+<div class="two rv"><h2>Programas</h2><p class="lead">Cuatro líneas de trabajo que comparten un mismo objetivo: llevar el conocimiento espacial a la vida cotidiana.</p></div>
+<div class="progs rv">
+<a href="programas.html#aeris"><img src="m/p_aeris.png" alt=""><h3>AERIS</h3><p>Sistemas aéreos no tripulados para logística médica, reforestación y monitoreo ambiental.</p><span class="tlink">Ver programa</span></a>
+<a href="programas.html#astra"><img src="m/p_astra.png" alt=""><h3>ASTRA</h3><p>Vehículos, cargas útiles y aviónica de desarrollo propio, de la estratósfera a la órbita.</p><span class="tlink">Ver programa</span></a>
+<a href="programas.html#vitalis"><img src="m/p_vitalis.png" alt=""><h3>VITALIS</h3><p>Investigación biomédica y biotecnológica aplicada a la salud en la Tierra y en el espacio.</p><span class="tlink">Ver programa</span></a>
+<a href="programas.html#nova"><img src="m/p_nova.png" alt=""><h3>NOVA</h3><p>Programas educativos y de divulgación científica para niñas, niños y jóvenes.</p><span class="tlink">Ver programa</span></a>
 </div>
 </div>
+</section>
+
+<section class="feat rev">
+<div class="txt rv">
+<span class="label">NOVA · Educación</span>
+<h2>145 becarios en Space Center Houston</h2>
+<p class="lead">Junto con Fundación Dr. Simi acercamos la ciencia y la exploración espacial a niñas y niños de comunidades de bajos recursos.</p>
+<div><a class="btn" href="impacto.html">Impacto</a></div>
+</div>
+<div class="pic"><img src="m/spaceu.jpg" alt="Becarios de SimiSpace en Space Center Houston" style="object-position:50% 40%"></div>
 </section>
 
 <script>
 {
-const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
-const sp=[...document.querySelectorAll('#rot span')],dots=[...document.querySelectorAll('.dots i')];let i=0;
-if(!RM)setInterval(()=>{const o=sp[i];o.classList.remove('on');o.classList.add('off');i=(i+1)%sp.length;const n=sp[i];n.classList.remove('off');n.classList.add('on');
- dots.forEach((d,j)=>{d.classList.remove('on');if(j===i){void d.offsetWidth;d.classList.add('on')}});
- setTimeout(()=>o.classList.remove('off'),900)},6000);
-const para=document.getElementById('para');
-if(!RM)addEventListener('scroll',()=>{const r=para.parentElement.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight)return;para.style.transform=`scale(1.1) translateY(${(r.top/innerHeight)*-40}px)`},{passive:true});
+const sp=[...document.querySelectorAll('#rot span')];let i=0;
+if(!matchMedia('(prefers-reduced-motion: reduce)').matches)setInterval(()=>{sp[i].classList.remove('on');sp[i].setAttribute('aria-hidden','true');i=(i+1)%sp.length;sp[i].classList.add('on');sp[i].removeAttribute('aria-hidden')},6500);
 }
 </script>
 </body>
