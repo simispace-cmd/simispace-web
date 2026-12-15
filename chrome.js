@@ -1,6 +1,6 @@
 {
 const PAGES=[['index.html','Inicio'],['programas.html','Programas'],['delivery.html','Simi Delivery'],['ruta.html','Ruta al espacio'],['impacto.html','Impacto'],['contacto.html','Contacto']];
-const here=(location.pathname.split('/').pop()||'index.html');
+const here=((location.pathname.split('/').pop()||'index').replace(/\.html$/,''))+'.html';
 const s=document.currentScript;
 s.insertAdjacentHTML('afterend',`<header id="nav"><div class="wrap">
 <a class="logo" href="index.html" aria-label="SimiSpace, inicio"><img class="em" src="m/emblem.png" alt=""><img src="m/wordmark.png" alt="SimiSpace"></a>
