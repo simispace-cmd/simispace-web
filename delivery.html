@@ -10,11 +10,10 @@
 <meta property="og:site_name" content="SimiSpace">
 <meta property="og:title" content="Simi Delivery · SimiSpace">
 <meta property="og:description" content="Entrega de medicamentos con drones autónomos. En operación en Tulum.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Jost:wght@600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="preload" href="fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="site.css">
 </head>
-<body class="sub">
+<body class="sub" style="--c:var(--aeris)">
 <script src="chrome.js"></script>
 <main id="main">
 
@@ -26,16 +25,16 @@
 <style>
 .scheme{margin-top:56px;border:1px solid var(--line)}
 .scheme svg{display:block;width:100%;height:auto}
-.scheme text{font:600 11px Barlow,sans-serif;letter-spacing:.14em;text-transform:uppercase;fill:#9ca1ab}
+.scheme text{font:600 11px Archivo,sans-serif;letter-spacing:.14em;text-transform:uppercase;fill:#9ca1ab}
 .steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--line)}
 .steps button{position:relative;display:flex;flex-direction:column;gap:8px;padding:24px 24px 26px;border:0;border-right:1px solid var(--line);background:none;text-align:left}
 .steps button:last-child{border-right:0}
-.steps button::before{content:"";position:absolute;left:0;right:0;top:-1px;height:2px;background:#fff;transform:scaleX(0);transform-origin:left;transition:transform .5s ease}
+.steps button::before{content:"";position:absolute;left:0;right:0;top:-1px;height:3px;background:var(--c);transform:scaleX(0);transform-origin:left;transition:transform .5s ease}
 .steps button[aria-pressed=true]::before{transform:none}
-.steps b{font:600 12px/1 Barlow,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--mut)}
-.steps strong{font:700 16px/1.2 var(--head);text-transform:uppercase}
+.steps b{font:600 12px/1 Archivo,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--mut)}
+.steps strong{font:800 16px/1.2 var(--head);font-stretch:125%;text-transform:uppercase}
 .steps span{font-size:15px;color:var(--mut);line-height:1.45}
-.steps button[aria-pressed=true] b{color:#fff}
+.steps button[aria-pressed=true] b{color:var(--c)}
 @media(max-width:860px){.steps{grid-template-columns:1fr 1fr}.steps button:nth-child(2){border-right:0}.steps button:nth-child(n+3){border-top:1px solid var(--line)}}
 </style>
 <section class="sec">
@@ -59,7 +58,7 @@
 <text x="225" y="350" text-anchor="middle">Farmacia</text>
 <text x="985" y="350" text-anchor="middle">Kiosco de recolección</text>
 <path id="fpath" d="M225 186 C 360 50, 540 70, 610 110 S 860 70, 985 186" fill="none" stroke="#fff" stroke-opacity=".3" stroke-width="1.5" stroke-dasharray="3 7"/>
-<path id="fdone" d="M225 186 C 360 50, 540 70, 610 110 S 860 70, 985 186" fill="none" stroke="#fff" stroke-width="1.5"/>
+<path id="fdone" d="M225 186 C 360 50, 540 70, 610 110 S 860 70, 985 186" fill="none" stroke="#3d9bff" stroke-width="2"/>
 <g id="marks"></g>
 <g id="drone" fill="none" stroke="#fff" stroke-width="1.6">
 <path d="M-18 -6L18 -6M-12 -6L-12 -2M12 -6L12 -2"/><rect x="-7" y="-9" width="14" height="7" fill="#000"/>
@@ -78,18 +77,18 @@
 #xin{position:absolute;inset:0;clip-path:inset(0 0 0 var(--x,50%));background:repeating-linear-gradient(0deg,rgba(255,255,255,.05) 0 1px,transparent 1px 32px),repeating-linear-gradient(90deg,rgba(255,255,255,.05) 0 1px,transparent 1px 32px),#06142e}
 .handle{position:absolute;top:0;bottom:0;left:var(--x,50%);width:1px;background:#fff;pointer-events:none}
 .handle::after{content:"";position:absolute;top:50%;left:-7px;width:14px;height:40px;margin-top:-20px;background:#fff}
-.xlab{position:absolute;bottom:16px;font:600 11px/1 Barlow,sans-serif;letter-spacing:.16em;text-transform:uppercase;pointer-events:none}
+.xlab{position:absolute;bottom:16px;font:600 11px/1 Archivo,sans-serif;letter-spacing:.16em;text-transform:uppercase;pointer-events:none}
 #xrange{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0}
 .parts{list-style:none;margin:36px 0 0;padding:0;border-top:1px solid var(--line)}
 .parts button{display:grid;grid-template-columns:36px 1fr;gap:12px;width:100%;padding:16px 0;border:0;border-bottom:1px solid var(--line);background:none;text-align:left;transition:padding .3s}
-.parts b{font:600 13px/1.4 Barlow,sans-serif;color:var(--mut)}
+.parts b{font:600 13px/1.4 Archivo,sans-serif;color:var(--mut)}
 .parts strong{display:block;font-weight:600;font-size:16px}
 .parts em{display:block;font-style:normal;color:var(--mut);font-size:15px;line-height:1.45}
-.parts button[aria-pressed=true]{padding-left:14px;box-shadow:inset 2px 0 0 #fff}
-.parts button[aria-pressed=true] b{color:#fff}
+.parts button[aria-pressed=true]{padding-left:14px;box-shadow:inset 3px 0 0 var(--c)}
+.parts button[aria-pressed=true] b{color:var(--c)}
 .hp circle{fill:#06142e;stroke:#fff;stroke-width:1.5}
-.hp text{font:600 14px Barlow,sans-serif;fill:#fff}
-.hp.on circle{fill:#fff}.hp.on text{fill:#000}
+.hp text{font:600 14px Archivo,sans-serif;fill:#fff}
+.hp.on circle{fill:var(--c);stroke:var(--c)}.hp.on text{fill:#000}
 #carr{transition:transform .9s cubic-bezier(.4,.1,.2,1)}
 @media(max-width:860px){.xr{grid-template-columns:1fr}}
 </style>
@@ -133,7 +132,7 @@
 </div>
 </section>
 
-<a class="nextp" href="ruta.html"><img src="m/rocket.jpg" alt=""><div class="wrap"><span class="label">Siguiente</span><h2>Ruta al espacio</h2><span class="tlink" style="align-self:flex-start">Ver página</span></div></a>
+<a class="nextp" href="ruta.html" style="--c:var(--astra)"><img src="m/rocket.jpg" alt=""><div class="wrap"><span class="label">Siguiente</span><h2>Ruta al espacio</h2><span class="tlink" style="align-self:flex-start">Ver página</span></div></a>
 
 <script>
 {

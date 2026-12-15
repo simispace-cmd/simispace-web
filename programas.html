@@ -10,8 +10,7 @@
 <meta property="og:site_name" content="SimiSpace">
 <meta property="og:title" content="Programas · SimiSpace">
 <meta property="og:description" content="AERIS, ASTRA, VITALIS y NOVA: los programas de SimiSpace.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Jost:wght@600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="preload" href="fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="site.css">
 </head>
 <body class="sub">
@@ -33,10 +32,10 @@
 <style>
 .tabs{position:sticky;top:76px;z-index:5;background:#000;border-bottom:1px solid var(--line)}
 .tabs .wrap{display:flex;gap:0;overflow-x:auto;scrollbar-width:none}
-.tabs button{display:flex;align-items:center;gap:12px;flex:none;padding:18px 28px 18px 0;margin-right:28px;border:0;background:none;color:#8a8f99;font:600 13px/1 Barlow,sans-serif;text-transform:uppercase;letter-spacing:.16em;border-bottom:2px solid transparent;transition:color .2s,border-color .2s}
+.tabs button{display:flex;align-items:center;gap:12px;flex:none;padding:18px 28px 18px 0;margin-right:28px;border:0;background:none;color:#8a8f99;font:600 13px/1 Archivo,sans-serif;text-transform:uppercase;letter-spacing:.16em;border-bottom:2px solid transparent;transition:color .2s,border-color .2s}
 .tabs button img{width:30px;height:30px;object-fit:contain;opacity:.6;transition:opacity .2s}
 .tabs button:hover{color:#fff}
-.tabs button[aria-selected=true]{color:#fff;border-color:#fff}
+.tabs button[aria-selected=true]{color:var(--c);border-color:var(--c)}
 .tabs button[aria-selected=true] img{opacity:1}
 .prog{display:grid;grid-template-columns:1.3fr 1fr;gap:clamp(28px,5vw,80px);align-items:start}
 .prog .media{position:relative;aspect-ratio:4/3;background:#0b0c10;overflow:hidden}
@@ -47,9 +46,11 @@
 .prog .desc{margin-bottom:36px}
 .list{border-top:1px solid var(--line)}
 .list button{display:grid;grid-template-columns:1fr auto;gap:16px;align-items:center;width:100%;min-height:60px;padding:14px 0;border:0;border-bottom:1px solid var(--line);background:none;text-align:left;font-size:17px;font-weight:500;color:#c9ccd2;transition:color .2s,padding .3s}
-.list button small{font:600 11.5px/1 Barlow,sans-serif;text-transform:uppercase;letter-spacing:.14em;color:var(--mut)}
+.list button small{font:600 11.5px/1 Archivo,sans-serif;text-transform:uppercase;letter-spacing:.14em;color:var(--mut)}
 .list button:hover{color:#fff}
-.list button[aria-pressed=true]{color:#fff;padding-left:16px;box-shadow:inset 2px 0 0 #fff}
+.list button[aria-pressed=true]{color:#fff;padding-left:16px;box-shadow:inset 3px 0 0 var(--c)}
+.list button[aria-pressed=true] small{color:var(--c)}
+#pname{color:var(--c)}
 @media(max-width:860px){.prog{grid-template-columns:1fr}.tabs button{padding-right:0;margin-right:24px}.tabs button img{display:none}}
 </style>
 <nav class="tabs" aria-label="Programas"><div class="wrap" role="tablist" id="tabs"></div></nav>
@@ -64,11 +65,12 @@
 </div>
 </section>
 
-<a class="nextp" href="delivery.html"><video src="m/kiosk.mp4" poster="m/kiosk.jpg" autoplay muted loop playsinline></video><div class="wrap"><span class="label">Siguiente</span><h2>Simi Delivery</h2><span class="tlink" style="align-self:flex-start">Ver página</span></div></a>
+<a class="nextp" href="delivery.html" style="--c:var(--aeris)"><video src="m/kiosk.mp4" poster="m/kiosk.jpg" autoplay muted loop playsinline></video><div class="wrap"><span class="label">Siguiente</span><h2>Simi Delivery</h2><span class="tlink" style="align-self:flex-start">Ver página</span></div></a>
 
 <script>
 {
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const C={aeris:'var(--aeris)',astra:'var(--astra)',vitalis:'var(--vitalis)',nova:'var(--nova)'};
 const P={
 aeris:{n:'AERIS',t:'Sistemas aéreos',d:'Sistemas aéreos no tripulados para logística médica, reforestación, atención de incendios y monitoreo ambiental.',
  it:[{t:'Simi Delivery',s:'En operación',m:'kiosk.mp4',cap:'Entrega en el kiosco de recolección de Tulum, Quintana Roo.'},
@@ -90,8 +92,8 @@ nova:{n:'NOVA',t:'Educación',d:'Programas educativos y de divulgación científ
  {t:'Maestra Astronauta',s:'Documental',m:'blue.mp4',cap:'Documental realizado con Blue Origin.'},
  {t:'Space Center University',s:'Formación',m:'spaceu1.jpg',cap:'Programa de formación en Space Center Houston.'}]}};
 let cur;
-$('#tabs').innerHTML=Object.entries(P).map(([k,p])=>`<button role="tab" data-k="${k}" aria-selected="false"><img src="m/p_${k}.png" alt="">${p.n}</button>`).join('');
-function openP(k){if(!P[k])k='aeris';cur=k;const p=P[k];
+$('#tabs').innerHTML=Object.entries(P).map(([k,p])=>`<button role="tab" data-k="${k}" style="--c:${C[k]}" aria-selected="false"><img src="m/p_${k}.png" alt="">${p.n}</button>`).join('');
+function openP(k){if(!P[k])k='aeris';cur=k;const p=P[k];document.body.style.setProperty('--c',C[k]);
  $$('#tabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.k===k));
  $('#ppatch').src=`m/p_${k}.png`;$('#ppatch').alt=`Parche del programa ${p.n}`;$('#pname').textContent=p.n;$('#ptag').textContent=p.t;$('#pdesc').textContent=p.d;
  $('#pitems').innerHTML=p.it.map((it,i)=>`<button data-i="${i}" aria-pressed="false"><span>${it.t}</span><small>${it.s}</small></button>`).join('');pick(0)}

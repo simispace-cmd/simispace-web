@@ -10,11 +10,10 @@
 <meta property="og:site_name" content="SimiSpace">
 <meta property="og:title" content="Ruta al espacio · SimiSpace">
 <meta property="og:description" content="Fases del programa ASTRA hacia el espacio.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Jost:wght@600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="preload" href="fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="site.css">
 </head>
-<body class="sub">
+<body class="sub" style="--c:var(--astra)">
 <script src="chrome.js"></script>
 <main id="main">
 
@@ -28,13 +27,13 @@
 .phases{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
 .phases button{position:relative;display:flex;flex-direction:column;gap:8px;padding:26px 20px 24px 0;border:0;background:none;text-align:left}
 .phases button:not(:first-child){padding-left:20px;border-left:1px solid var(--line)}
-.phases button::before{content:"";position:absolute;left:0;right:0;top:-1px;height:2px;background:#fff;transform:scaleX(0);transform-origin:left;transition:transform .5s}
+.phases button::before{content:"";position:absolute;left:0;right:0;top:-1px;height:3px;background:var(--c);transform:scaleX(0);transform-origin:left;transition:transform .5s}
 .phases button[aria-pressed=true]::before{transform:none}
-.phases b{font:600 12px/1 Barlow,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--mut)}
-.phases strong{font:700 15px/1.25 var(--head);text-transform:uppercase;color:#c9ccd2}
-.phases small{font:600 11px/1 Barlow,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--mut)}
-.phases .ok small{color:#fff}
-.phases button[aria-pressed=true] strong{color:#fff}
+.phases b{font:600 12px/1 Archivo,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--mut)}
+.phases strong{font:800 15px/1.25 var(--head);font-stretch:125%;text-transform:uppercase;color:#c9ccd2}
+.phases small{font:600 11px/1 Archivo,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--mut)}
+.phases .ok small{color:var(--vitalis)}
+.phases button[aria-pressed=true] strong{color:var(--c)}
 .detail{display:grid;grid-template-columns:1.2fr 1fr;gap:clamp(28px,5vw,80px);align-items:center;margin-top:64px}
 .detail .pic{position:relative;aspect-ratio:4/3;background:#0b0c10;overflow:hidden}
 .detail .pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;animation:fade .7s ease both}
@@ -59,11 +58,11 @@
 <style>
 .parab{margin-top:56px;border:1px solid var(--line);padding:clamp(16px,3vw,32px)}
 .parab svg{display:block;width:100%;height:auto}
-.parab text{font:600 11px Barlow,sans-serif;letter-spacing:.14em;text-transform:uppercase;fill:#9ca1ab}
+.parab text{font:600 11px Archivo,sans-serif;letter-spacing:.14em;text-transform:uppercase;fill:#9ca1ab}
 .payloads{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--line);margin-top:40px}
 .payloads div{padding:24px 20px 0 0}
 .payloads div:not(:first-child){padding-left:20px;border-left:1px solid var(--line)}
-.payloads strong{display:block;font:700 15px/1.25 var(--head);text-transform:uppercase;margin-bottom:6px}
+.payloads strong{display:block;font:800 15px/1.25 var(--head);font-stretch:125%;text-transform:uppercase;margin-bottom:6px}
 .payloads span{color:var(--mut);font-size:15px}
 @media(max-width:760px){.payloads{grid-template-columns:1fr}.payloads div{padding:20px 0!important;border-left:0!important;border-bottom:1px solid var(--line)}}
 </style>
@@ -74,7 +73,7 @@
 <svg viewBox="0 0 1000 250" aria-label="Esquema de un vuelo parabólico: ascenso, microgravedad y descenso">
 <path d="M30 220H970" stroke="#fff" stroke-opacity=".2"/>
 <path id="pp0" d="M40 210 L200 210 C 320 210, 360 50, 500 50 S 680 210, 800 210 L960 210" fill="none" stroke="#fff" stroke-opacity=".25" stroke-width="1.5" stroke-dasharray="3 6"/>
-<path id="parabp" d="M40 210 L200 210 C 320 210, 360 50, 500 50 S 680 210, 800 210 L960 210" fill="none" stroke="#fff" stroke-width="1.5"/>
+<path id="parabp" d="M40 210 L200 210 C 320 210, 360 50, 500 50 S 680 210, 800 210 L960 210" fill="none" stroke="#a875ff" stroke-width="2"/>
 <path d="M405 30V70M595 30V70" stroke="#fff" stroke-opacity=".5"/><path d="M405 40H595" stroke="#fff" stroke-opacity=".5" stroke-dasharray="2 4"/>
 <text x="500" y="26" text-anchor="middle" style="fill:#fff">Microgravedad</text>
 <text x="290" y="200">Ascenso</text><text x="650" y="200">Descenso</text>
@@ -89,7 +88,7 @@
 </div>
 </section>
 
-<a class="nextp" href="impacto.html"><img src="m/spaceu.jpg" alt="" style="object-position:50% 40%"><div class="wrap"><span class="label">Siguiente</span><h2>Impacto</h2><span class="tlink" style="align-self:flex-start">Ver página</span></div></a>
+<a class="nextp" href="impacto.html" style="--c:var(--nova)"><img src="m/spaceu.jpg" alt="" style="object-position:50% 40%"><div class="wrap"><span class="label">Siguiente</span><h2>Impacto</h2><span class="tlink" style="align-self:flex-start">Ver página</span></div></a>
 
 <script>
 {
