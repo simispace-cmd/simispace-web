@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Simi Delivery · SimiSpace</title>
+<meta name="claude:search" content="Página de Simi Delivery de SimiSpace: entregas de farmacia por dron en Tulum, con un diagrama animado del recorrido y una vista interactiva de rayos X del kiosco solar de entrega.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="site.css">
+</head>
+<body class="sub">
+<script src="chrome.js"></script>
+
+<style>
+.dhero{position:relative;padding:calc(72px + clamp(40px,8vw,90px)) 0 clamp(60px,9vw,110px);overflow:hidden;background:radial-gradient(90% 70% at 75% 40%,#0f2150,var(--bg) 70%)}
+.dhero h1{font-size:clamp(36px,6vw,76px);max-width:12ch;margin-bottom:20px;animation:up 1s cubic-bezier(.2,.8,.2,1) both}
+.vid{position:relative;aspect-ratio:9/12;max-height:640px;border-radius:4px;overflow:hidden;background:#000;animation:up 1s .2s cubic-bezier(.2,.8,.2,1) both}
+.vid video{width:100%;height:100%;object-fit:cover}
+.cities{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+.cities span{padding:8px 16px;border:1px solid var(--line);border-radius:999px;font-size:14px;font-weight:600}
+.cities span::before{content:"";display:inline-block;width:8px;height:8px;margin-right:8px;border-radius:50%;background:var(--simi);box-shadow:0 0 0 4px rgba(47,140,255,.25)}
+@media(max-width:860px){.vid{aspect-ratio:4/5}}
+</style>
+<section class="dhero">
+<div class="wrap split">
+<div>
+<p class="kick"><img src="m/p_aeris.png" alt="">Programa AERIS</p>
+<h1>Tu farmacia, por aire</h1>
+<p class="lead">Un dron despega del techo de una Farmacia Similares, vuela de forma autónoma y deja tu pedido en un kiosco cercano. Tú lo sigues en vivo desde la app y lo recoges con un PIN.</p>
+<div class="cities"><span>Disponible en Tulum</span></div>
+</div>
+<div class="vid"><video src="m/kiosk.mp4" poster="m/kiosk.jpg" autoplay muted loop playsinline aria-label="Video: dron de Simi Delivery llegando al kiosco"></video></div>
+</div>
+</section>
+
+<style>
+.route{border:1px solid var(--line);border-radius:4px;background:radial-gradient(120% 90% at 50% 0%,#0e1a3d,#060a18);overflow:hidden;margin-top:40px}
+.route svg{display:block;width:100%;height:auto}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--line)}
+.steps button{display:flex;flex-direction:column;align-items:flex-start;gap:6px;padding:18px 20px;border:0;border-left:1px solid var(--line);background:none;text-align:left;transition:background .3s}
+.steps button:first-child{border-left:0}
+.steps button b{font:700 13px Unbounded,sans-serif;color:var(--mut)}
+.steps button strong{font-weight:600}
+.steps button span{font-size:15px;line-height:1.4;color:var(--mut)}
+.steps button[aria-pressed=true]{background:rgba(47,140,255,.14)}
+.steps button[aria-pressed=true] b{color:var(--simi)}
+@media(max-width:860px){.steps{grid-template-columns:1fr 1fr}.steps button:nth-child(3){border-left:0}.steps button:nth-child(n+3){border-top:1px solid var(--line)}}
+</style>
+<section class="sec dark2">
+<div class="wrap">
+<div class="split rv"><h2>Así viaja tu pedido</h2><p class="lead">Cuatro pasos, de la farmacia a tus manos. Toca cada paso para verlo.</p></div>
+<div class="route rv">
+<svg id="rsvg" viewBox="0 0 1200 420" role="img" aria-label="Recorrido simplificado: farmacia, vuelo autónomo, kiosco y entrega con PIN">
+<defs>
+<linearGradient id="gnd" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#132552"/><stop offset="1" stop-color="#060a18"/></linearGradient>
+<linearGradient id="kg" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#5ec6ff"/><stop offset="1" stop-color="#9b6bff"/></linearGradient>
+<radialGradient id="glow"><stop offset="0" stop-color="#2f8cff" stop-opacity=".55"/><stop offset="1" stop-color="#2f8cff" stop-opacity="0"/></radialGradient>
+</defs>
+<g fill="#fff" opacity=".5"><circle cx="90" cy="60" r="1.4"/><circle cx="300" cy="40" r="1"/><circle cx="520" cy="80" r="1.6"/><circle cx="700" cy="30" r="1"/><circle cx="880" cy="70" r="1.3"/><circle cx="1100" cy="45" r="1"/><circle cx="1020" cy="120" r="1"/><circle cx="200" cy="130" r="1"/></g>
+<rect x="0" y="330" width="1200" height="90" fill="url(#gnd)"/>
+<path d="M0 330H1200" stroke="#2f8cff" stroke-opacity=".35"/>
+<rect x="70" y="200" width="250" height="130" fill="#0f1c40" stroke="#9fc6ff" stroke-opacity=".5"/>
+<rect x="70" y="200" width="250" height="34" fill="#1d5fd0"/>
+<text x="195" y="222" text-anchor="middle" fill="#fff" font-family="Unbounded,sans-serif" font-size="13" font-weight="700">FARMACIAS SIMILARES</text>
+<rect x="100" y="256" width="60" height="74" fill="#0a1330" stroke="#9fc6ff" stroke-opacity=".35"/>
+<rect x="180" y="256" width="110" height="44" fill="#16306b" stroke="#9fc6ff" stroke-opacity=".35"/>
+<rect x="120" y="188" width="150" height="12" fill="#2f8cff" opacity=".9"/>
+<text x="195" y="178" text-anchor="middle" fill="#9fc6ff" font-size="13" font-family="Inter,sans-serif" font-weight="600">Dronpuerto en el techo</text>
+<g>
+<rect x="900" y="206" width="170" height="9" rx="4" fill="#5ec6ff"/>
+<path d="M960 215 Q960 224 966 228 V326 H1004 V228 Q1010 224 1010 215Z" fill="url(#kg)"/>
+<rect x="958" y="326" width="54" height="5" fill="#3a4152"/>
+<g fill="#1b3a8a" stroke="#9fc6ff" stroke-width=".8"><path d="M904 204 L912 194 H948 L954 204Z"/><path d="M1016 204 L1022 194 H1058 L1066 204Z"/></g>
+<path d="M1050 194 V170" stroke="#cfd6e4" stroke-width="2"/><circle cx="1050" cy="168" r="4" fill="#cfd6e4"/>
+<rect x="976" y="262" width="18" height="12" fill="#0a1330"/><rect x="977" y="280" width="16" height="16" fill="#3a4152" stroke="#9fc6ff" stroke-width=".8"/>
+<text x="985" y="352" text-anchor="middle" fill="#9fc6ff" font-size="13" font-family="Inter,sans-serif" font-weight="600">Kiosco SimiSpace</text>
+</g>
+<g id="pers" opacity=".35"><circle cx="1110" cy="286" r="10" fill="#f3f4f8"/><path d="M1096 330 v-22 a14 14 0 0 1 28 0 v22" fill="#f3f4f8"/></g>
+<path id="fpath" d="M195 186 C 330 40, 520 70, 600 120 S 860 70, 985 196" fill="none" stroke="#2f8cff" stroke-width="2" stroke-dasharray="6 9" opacity=".7"/>
+<path id="fdone" d="M195 186 C 330 40, 520 70, 600 120 S 860 70, 985 196" fill="none" stroke="#9fc6ff" stroke-width="3"/>
+<g id="drone">
+<circle r="46" fill="url(#glow)"/>
+<path d="M-26 -8 L26 -8" stroke="#f3f4f8" stroke-width="3" stroke-linecap="round"/>
+<g fill="#f3f4f8"><ellipse cx="-28" cy="-12" rx="14" ry="3"/><ellipse cx="28" cy="-12" rx="14" ry="3"/><rect x="-12" y="-12" width="24" height="10" rx="4"/></g>
+<rect x="-8" y="0" width="16" height="13" rx="2" fill="#c9a26b" stroke="#fff" stroke-width="1"/>
+</g>
+</svg>
+<div class="steps" id="steps"></div>
+</div>
+</div>
+</section>
+
+<style>
+.xr{display:grid;grid-template-columns:1.05fr 1fr;gap:clamp(24px,5vw,72px);align-items:start}
+.xray{position:relative;aspect-ratio:760/816;border:1px solid var(--line);border-radius:4px;background:radial-gradient(80% 70% at 50% 40%,#16244d,#060a18);overflow:hidden;user-select:none;touch-action:pan-y}
+.xray>img,.xray svg{position:absolute;inset:0;width:100%;height:100%}
+#xin{position:absolute;inset:0;clip-path:inset(0 0 0 var(--x,50%));background:repeating-linear-gradient(0deg,rgba(159,198,255,.07) 0 1px,transparent 1px 26px),repeating-linear-gradient(90deg,rgba(159,198,255,.07) 0 1px,transparent 1px 26px),#071530}
+.handle{position:absolute;top:0;bottom:0;left:var(--x,50%);width:2px;margin-left:-1px;background:var(--steel);box-shadow:0 0 18px var(--simi);pointer-events:none}
+.handle::after{content:"⟷";position:absolute;top:50%;left:50%;width:44px;height:44px;margin:-22px 0 0 -22px;display:grid;place-items:center;border-radius:50%;background:var(--steel);color:#04060f;font-weight:700}
+.xlab{position:absolute;top:14px;padding:4px 10px;font-size:13px;font-weight:600;border-radius:2px;background:rgba(0,0,0,.55);pointer-events:none}
+#xrange{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0}
+.parts{list-style:none;margin:28px 0 0;padding:0;display:flex;flex-direction:column;gap:2px}
+.parts button{display:flex;gap:16px;width:100%;padding:12px 16px;border:0;border-left:3px solid transparent;background:none;text-align:left;transition:background .25s,border-color .25s}
+.parts b{font:700 14px Unbounded,sans-serif;color:var(--steel);min-width:22px}
+.parts strong{display:block;font-weight:600}
+.parts em{font-style:normal;color:var(--mut);font-size:15px}
+.parts button[aria-pressed=true]{background:rgba(47,140,255,.12);border-color:var(--simi)}
+.hp circle.r{fill:#04060f;stroke:#9fc6ff;stroke-width:2.5;transition:fill .25s}
+.hp.on circle.r{fill:#2f8cff}
+.hp .pulse{fill:none;stroke:#2f8cff;stroke-width:2;transform-box:fill-box;transform-origin:center;animation:pl 2s infinite}
+@keyframes pl{from{transform:scale(1);opacity:.9}to{transform:scale(2.4);opacity:0}}
+#carr{transition:transform .9s cubic-bezier(.4,.1,.2,1)}
+@media(max-width:860px){.xr{grid-template-columns:1fr}}
+</style>
+<section class="sec" id="kiosco">
+<div class="wrap">
+<div class="xr">
+<div class="xray rv" id="xray" style="--x:50%">
+<img src="m/kiosko.png" alt="Kiosco de entrega SimiSpace: columna azul y morada con paneles solares, plataforma de aterrizaje para el dron y estación del clima">
+<div id="xin">
+<svg viewBox="0 0 760 816" aria-hidden="true" fill="none" stroke="#9fc6ff" stroke-width="2">
+<path d="M48 176 H672 Q680 176 680 184 V192 Q680 198 672 198 H540 Q505 200 505 240 V740 H255 V240 Q255 200 220 198 H48 Q40 198 40 190 V184 Q40 176 48 176Z"/>
+<rect x="242" y="740" width="236" height="16"/>
+<g stroke-dasharray="5 5"><rect x="50" y="122" width="205" height="44"/><rect x="460" y="122" width="212" height="44"/></g>
+<g stroke-opacity=".4"><path d="M90 122v44M130 122v44M170 122v44M210 122v44M500 122v44M540 122v44M580 122v44M620 122v44"/></g>
+<path d="M632 12 V170"/><path d="M612 30 h40 M628 70 h22"/><circle cx="632" cy="22" r="6"/>
+<g stroke="#f3f4f8" stroke-dasharray="4 5" stroke-opacity=".8"><path d="M282 112 H436"/><rect x="336" y="118" width="48" height="52"/></g>
+<rect x="330" y="176" width="60" height="22" stroke="#2f8cff" stroke-width="3"/>
+<path d="M380 200 V720" stroke-width="3"/>
+<path d="M300 210 H460" stroke-width="3"/>
+<g id="carr"><rect x="350" y="214" width="60" height="26" rx="4" fill="#2f8cff" fill-opacity=".35" stroke="#f3f4f8"/><path d="M380 240 v8" stroke="#f3f4f8"/></g>
+<circle cx="288" cy="232" r="9"/>
+<rect x="318" y="362" width="84" height="54" rx="3" stroke="#f3f4f8"/>
+<g fill="#9fc6ff" fill-opacity=".5" stroke="none"><circle cx="340" cy="398" r="4"/><circle cx="355" cy="398" r="4"/><circle cx="370" cy="398" r="4"/><circle cx="385" cy="398" r="4"/></g>
+<rect x="322" y="432" width="74" height="74" rx="3" stroke="#f3f4f8"/>
+<g><rect x="272" y="540" width="96" height="50" rx="3"/><rect x="392" y="540" width="96" height="50" rx="3"/><rect x="272" y="600" width="96" height="50" rx="3"/><rect x="392" y="600" width="96" height="50" rx="3"/><rect x="272" y="660" width="96" height="50" rx="3"/><rect x="392" y="660" width="96" height="50" rx="3"/></g>
+<g fill="#2f8cff" fill-opacity=".28" stroke="none"><rect x="290" y="555" width="44" height="30" rx="2"/><rect x="410" y="615" width="44" height="30" rx="2"/><rect x="290" y="675" width="44" height="30" rx="2"/></g>
+<rect x="290" y="718" width="180" height="18" rx="3" fill="#7ee26b" fill-opacity=".18" stroke="#7ee26b"/>
+<path d="M150 166 V188 H262 V728 H290 M570 166 V188 H498 V728 H470" stroke="#7ee26b" stroke-opacity=".75" stroke-dasharray="3 5"/>
+</svg>
+<svg viewBox="0 0 760 816" id="hots" aria-hidden="true"></svg>
+</div>
+<span class="xlab" style="left:14px;top:auto;bottom:14px">Exterior</span>
+<span class="xlab" style="right:14px;top:auto;bottom:14px;color:var(--steel)">Rayos X</span>
+<div class="handle"></div>
+<input type="range" id="xrange" min="0" max="100" value="50" aria-label="Deslizar para ver el interior del kiosco">
+</div>
+<div class="rv">
+<p class="kick"><img src="m/p_aeris.png" alt="">Kiosco de entrega</p>
+<h2>Por dentro del kiosco</h2>
+<p class="lead" style="margin-top:20px">Desliza sobre la imagen para verlo en rayos X, o toca cada parte. Es una versión simplificada: lo importante es cómo llega tu pedido a tus manos.</p>
+<ul class="parts" id="parts"></ul>
+</div>
+</div>
+</div>
+</section>
+
+<section class="sec dark2"><div class="wrap"><div class="next rv">
+<a href="programas.html#aeris"><video src="m/seed.mp4" poster="m/seed.jpg" autoplay muted loop playsinline></video><div><b>Más de AERIS</b><span>Bombas de vida, incendios y monitoreo aéreo.</span><br><em>Ver →</em></div></a>
+<a href="ruta.html"><img src="m/rocket.jpg" alt=""><div><b>Ruta al espacio</b><span>El camino de ASTRA hacia la órbita.</span><br><em>Ver →</em></div></a>
+<a href="contacto.html"><img src="m/plush.jpg" alt="" style="object-position:50% 30%"><div><b>¿Lo quieres en tu ciudad?</b><span>Hablemos.</span><br><em>Contacto →</em></div></a>
+</div></div></section>
+
+<script>
+{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const ST=[{t:'Pides en la app',d:'Eliges tus productos y ves en tiempo real dónde va tu pedido.'},{t:'Despega del techo',d:'El dron sale del dronpuerto de una Farmacia Similares.'},{t:'Vuelo autónomo',d:'Sigue una ruta segura, sin piloto a bordo.'},{t:'Recoges con tu PIN',d:'Tu pedido te espera en el kiosco. Escribes tu PIN y listo.'}];
+$('#steps').innerHTML=ST.map((s,i)=>`<button data-i="${i}" aria-pressed="false"><b>0${i+1}</b><strong>${s.t}</strong><span>${s.d}</span></button>`).join('');
+const fp=$('#fpath'),fd=$('#fdone'),dr=$('#drone'),L=fp.getTotalLength();fd.style.strokeDasharray=L;
+let prog=0,target=0,auto=true,last=0;
+const press=i=>$$('#steps button').forEach((b,j)=>b.setAttribute('aria-pressed',j===i));
+function place(k){const pt=fp.getPointAtLength(L*k),p2=fp.getPointAtLength(Math.min(L,L*k+2));const a=Math.atan2(p2.y-pt.y,p2.x-pt.x)*57.3;
+ dr.setAttribute('transform',`translate(${pt.x} ${pt.y}) rotate(${Math.max(-18,Math.min(18,a*.4))})`);fd.style.strokeDashoffset=L*(1-k);
+ $('#pers').setAttribute('opacity',k>.98?1:.35);if(auto)press(k<.04?1:k<.97?2:3)}
+$('#steps').onclick=e=>{const b=e.target.closest('button');if(!b)return;const i=+b.dataset.i;auto=false;target=[0,0,.55,1][i];if(i<2)prog=0;press(i)};
+function loop(t){const dt=Math.min(50,t-(last||t));last=t;
+ if(auto){prog+=dt/7000;if(prog>1.25)prog=0;place(Math.min(1,prog))}else{prog+=(target-prog)*Math.min(1,dt/400);place(Math.max(0,Math.min(1,prog)))}
+ requestAnimationFrame(loop)}
+place(RM?1:0);if(!RM)requestAnimationFrame(loop);
+
+const PARTS=[
+ {t:'Plataforma de aterrizaje',d:'El dron aterriza en lo alto del kiosco y deja el paquete.',x:360,y:150,c:190},
+ {t:'Paneles solares',d:'El kiosco funciona con energía del sol.',x:150,y:144},
+ {t:'Estación del clima',d:'Revisa el viento y el clima para volar con seguridad.',x:632,y:50},
+ {t:'Robot interno',d:'Un pequeño robot baja cada pedido y lo guarda en su lugar.',x:380,y:300,c:300},
+ {t:'Casilleros',d:'Hasta seis pedidos esperan a su dueño.',x:330,y:620,c:600},
+ {t:'Pantalla y PIN',d:'Escribes tu código en la pantalla para recoger.',x:360,y:388},
+ {t:'Ventanilla de entrega',d:'Por aquí sale tu pedido, listo para llevar.',x:359,y:468,c:430},
+ {t:'Cámara de seguridad',d:'Cuida el kiosco y cada entrega.',x:288,y:232}];
+$('#parts').innerHTML=PARTS.map((p,i)=>`<li><button data-i="${i}" aria-pressed="false"><b>${i+1}</b><span><strong>${p.t}</strong><em>${p.d}</em></span></button></li>`).join('');
+$('#hots').innerHTML=PARTS.map((p,i)=>`<g class="hp" transform="translate(${p.x} ${p.y})"><circle class="pulse" r="17"/><circle class="r" r="17"/><text y="6" text-anchor="middle" fill="#f3f4f8" font-family="Unbounded,sans-serif" font-weight="700" font-size="16">${i+1}</text></g>`).join('');
+const xr=$('#xray'),rg=$('#xrange'),carr=$('#carr');let touched=false;
+const setX=v=>xr.style.setProperty('--x',v+'%');
+rg.oninput=()=>{touched=true;setX(rg.value)};
+$('#parts').onclick=e=>{const b=e.target.closest('button');if(!b)return;const i=+b.dataset.i,p=PARTS[i];touched=true;setX(0);rg.value=0;
+ $$('#parts button').forEach((x,j)=>x.setAttribute('aria-pressed',j===i));$$('.hp').forEach((h,j)=>h.classList.toggle('on',j===i));
+ if(p.c)carr.style.transform=`translateY(${p.c-214}px)`};
+const xo=new IntersectionObserver(es=>{if(!es[0].isIntersecting||RM)return;xo.disconnect();const t0=performance.now();
+ (function f(t){if(touched)return;const k=(t-t0)/1600;setX(50+Math.sin(k*Math.PI*2)*22*Math.max(0,1-k/1.5));if(k<1.5)requestAnimationFrame(f);else setX(50)})(t0)},{threshold:.5});
+xo.observe(xr);
+}
+</script>
+</body>
+</html>

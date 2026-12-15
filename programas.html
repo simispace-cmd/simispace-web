@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Programas · SimiSpace</title>
+<meta name="claude:search" content="Página de programas de SimiSpace: AERIS, ASTRA, VITALIS y NOVA, cada uno con su parche de misión como pestaña y sus proyectos con fotos y videos.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="site.css">
+</head>
+<body class="sub">
+<script src="chrome.js"></script>
+
+<section class="phero">
+<img src="m/bioreactor.jpg" alt="">
+<div class="sh"></div>
+<div class="wrap"><h1>Nuestros programas</h1><p class="lead">Cuatro frentes de trabajo, un mismo destino: que la tecnología espacial mejore la vida en la Tierra.</p></div>
+</section>
+
+<style>
+.patches{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-bottom:28px}
+.patch{position:relative;display:flex;flex-direction:column;align-items:center;gap:10px;padding:24px 12px 18px;background:var(--bg2);border:1px solid var(--line);border-radius:4px;transition:border-color .3s,background .3s}
+.patch img{width:min(130px,70%);aspect-ratio:1;object-fit:contain;transition:transform .5s cubic-bezier(.2,.8,.2,1);filter:drop-shadow(0 10px 22px rgba(0,0,0,.6))}
+.patch b{font:700 17px Unbounded,sans-serif}
+.patch span{color:var(--mut);font-size:14px}
+.patch:hover img{transform:translateY(-6px) rotate(-3deg)}
+.patch[aria-selected=true]{border-color:var(--c);background:linear-gradient(180deg,color-mix(in srgb,var(--c) 18%,var(--bg2)),var(--bg2))}
+.patch[aria-selected=true]::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:3px;background:var(--c)}
+.panel{display:grid;grid-template-columns:1.25fr 1fr;gap:clamp(20px,4vw,56px)}
+.panel .media{position:relative;aspect-ratio:4/3;border-radius:4px;overflow:hidden;background:#000}
+.panel .media img,.panel .media video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;animation:fade .6s ease both}
+.panel .media .cap{position:absolute;left:0;right:0;bottom:0;padding:40px 18px 14px;background:linear-gradient(transparent,rgba(0,0,0,.8));font-size:14px;color:#dfe3ee}
+.panel h2{color:var(--c);margin-bottom:6px}
+.panel .tag{color:var(--mut);margin-bottom:18px}
+.panel .desc{margin-bottom:24px}
+.items{display:flex;flex-direction:column;border-top:1px solid var(--line)}
+.items button{display:flex;align-items:center;gap:14px;min-height:54px;padding:10px 4px;border:0;border-bottom:1px solid var(--line);background:none;text-align:left;font-weight:600;transition:color .2s,padding .3s}
+.items button i{width:10px;height:10px;border-radius:50%;border:2px solid var(--c);flex:none}
+.items button[aria-pressed=true]{color:var(--c);padding-left:12px}
+.items button[aria-pressed=true] i{background:var(--c)}
+.items button small{margin-left:auto;color:var(--mut);font-weight:500;font-size:13px}
+@media(max-width:860px){.patches{grid-template-columns:repeat(2,minmax(0,1fr))}.panel{grid-template-columns:1fr}}
+</style>
+<section class="sec" style="padding-top:40px">
+<div class="wrap">
+<div class="patches rv" role="tablist" id="patches"></div>
+<div class="panel rv" id="panel" role="tabpanel">
+<div class="media" id="pmedia"></div>
+<div><h2 id="pname"></h2><p class="tag" id="ptag"></p><p class="desc" id="pdesc"></p><div class="items" id="pitems"></div></div>
+</div>
+</div>
+</section>
+
+<style>
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:48px}
+.card{position:relative;aspect-ratio:3/4;border-radius:4px;overflow:hidden;background:#000;isolation:isolate}
+.card img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1s cubic-bezier(.2,.8,.2,1);z-index:-1}
+.card::before{content:"";position:absolute;inset:0;background:linear-gradient(transparent 40%,rgba(0,0,0,.88));z-index:-1}
+.card:hover img{transform:scale(1.06)}
+.card div{position:absolute;left:0;right:0;bottom:0;padding:22px}
+.card h3{font-size:20px;margin-bottom:8px}
+.card p{color:#d4d8e4;font-size:15px;line-height:1.45}
+.card .st{display:inline-block;margin-bottom:12px;padding:3px 10px;border-radius:999px;background:var(--vitalis);color:#071006;font-size:12px;font-weight:700}
+@media(max-width:860px){.cards{grid-template-columns:1fr 1fr}}
+@media(max-width:520px){.cards{grid-template-columns:1fr}.card{aspect-ratio:4/3}}
+</style>
+<section class="sec dark2">
+<div class="wrap">
+<div class="split rv">
+<div><p class="kick"><img src="m/p_vitalis.png" alt="">Programa VITALIS</p><h2>Salud que nace mirando al espacio</h2></div>
+<p class="lead">Lo que aprendemos para cuidar a los astronautas lo convertimos en salud para todos: realidad virtual terapéutica, microalgas y medicina espacial.</p>
+</div>
+<div class="cards">
+<article class="card rv"><img src="m/vr_med.jpg" alt=""><div><span class="st">Bienestar</span><h3>SiMeditación</h3><p>Mundos de realidad virtual para calmar la mente.</p></div></article>
+<article class="card rv"><img src="m/vr_rehab.jpg" alt=""><div><span class="st">Rehabilitación</span><h3>SimI-Rehab</h3><p>Terapia con realidad virtual para recuperar movimiento.</p></div></article>
+<article class="card rv"><img src="m/biomass.jpg" alt=""><div><span class="st">Biotecnología</span><h3>Espirulina</h3><p>De nuestros biorreactores a nuevos productos de salud.</p></div></article>
+</div>
+</div>
+</section>
+
+<section class="sec"><div class="wrap"><div class="next rv">
+<a href="delivery.html"><video src="m/kiosk.mp4" poster="m/kiosk.jpg" autoplay muted loop playsinline></video><div><b>Simi Delivery</b><span>Así llega una medicina por aire.</span><br><em>Ver →</em></div></a>
+<a href="ruta.html"><img src="m/rocket.jpg" alt=""><div><b>Ruta al espacio</b><span>El camino de ASTRA hacia la órbita.</span><br><em>Ver →</em></div></a>
+<a href="impacto.html"><img src="m/spaceu.jpg" alt=""><div><b>Impacto</b><span>La parte más importante de la misión.</span><br><em>Ver →</em></div></a>
+</div></div></section>
+
+<script>
+{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const P={
+aeris:{n:'AERIS',sh:'Drones',t:'Drones al servicio de la gente',c:'var(--aeris)',d:'Usamos drones para acercar medicamentos, cuidar el medio ambiente y responder a emergencias.',
+ it:[{t:'Simi Delivery',s:'En operación',m:'kiosk.mp4',cap:'Un dron entrega un pedido en el kiosco de Tulum.'},
+ {t:'Bombas de vida',s:'Reforestación',m:'seed.mp4',cap:'Drones de carga sueltan bombas de semillas para reforestar.'},
+ {t:'Contra incendios',s:'En pruebas',m:'firefield.jpg',cap:'Pruebas de bombas contra incendios llevadas por dron.'},
+ {t:'Monitoreo aéreo',s:'Activo',m:'ndvi.mp4',cap:'Mapas aéreos que muestran la salud de cada zona.'}]},
+astra:{n:'ASTRA',sh:'Cohetes',t:'Cohetes y electrónica espacial',c:'var(--astra)',d:'Nuestro camino propio hacia el espacio: de la estratósfera a la órbita, con tecnología hecha en casa.',
+ it:[{t:'Dr. Simi en la estratósfera',s:'Logrado',m:'plush.jpg',cap:'Foto real desde nuestra sonda, a gran altura.'},
+ {t:'Computadora de vuelo',s:'En desarrollo',m:'fc.png',ct:1,cap:'Nuestra propia electrónica de vuelo, diseñada en casa.'},
+ {t:'Sonda SIMI HAB',s:'En desarrollo',m:'probe.png',ct:1,cap:'Una sonda con instrumentos propios para acercarnos al espacio.'},
+ {t:'Cohete SR-1',s:'Visión',m:'simirocket.mp4',cap:'Render de nuestro cohete sonda, en desarrollo.'}]},
+vitalis:{n:'VITALIS',sh:'Salud',t:'Biomedicina y biotecnología',c:'var(--vitalis)',d:'Ciencia de la salud inspirada en el espacio, con un equipo de biomedicina y otro de biotecnología.',
+ it:[{t:'Realidad virtual para la mente',s:'SiMeditación',m:'vr_med.jpg',cap:'Mundos virtuales que ayudan a relajarse.'},
+ {t:'Realidad virtual para rehabilitar',s:'SimI-Rehab',m:'vr_rehab.jpg',cap:'Terapia de rehabilitación con videojuegos de realidad virtual.'},
+ {t:'Espirulina',s:'Biorreactores propios',m:'bioreactor.jpg',cap:'Cultivamos espirulina en nuestros propios biorreactores.'},
+ {t:'Células en microgravedad',s:'Investigación',m:'cells.jpg',cap:'Estudiamos cómo cambian las células fuera de la gravedad terrestre.'}]},
+nova:{n:'NOVA',sh:'Educación',t:'Educación y divulgación',c:'var(--nova)',d:'Inspiramos a la siguiente generación de ingenieras, ingenieros y científicos de México y Latinoamérica.',
+ it:[{t:'Space U',s:'Space Center Houston',m:'spaceu.jpg',cap:'Niñas y niños becados en Space Center Houston.'},
+ {t:'Maestra Astronauta',s:'Documental',m:'blue.mp4',cap:'Documental que realizamos con Blue Origin.'},
+ {t:'Space Center University',s:'Programa educativo',m:'spaceu1.jpg',cap:'Formación para la próxima generación espacial.'}]}};
+let cur;
+$('#patches').innerHTML=Object.entries(P).map(([k,p])=>`<button class="patch" role="tab" data-k="${k}" style="--c:${p.c}" aria-selected="false"><img src="m/p_${k}.png" alt=""><b>${p.n}</b><span>${p.sh}</span></button>`).join('');
+function media(el,it){const s='m/'+it.m;el.innerHTML=(it.m.endsWith('.mp4')?`<video src="${s}" poster="${s.replace('.mp4','.jpg')}" autoplay muted loop playsinline></video>`:`<img src="${s}" alt="${it.t}" ${it.ct?'style="object-fit:contain;padding:6%;background:radial-gradient(circle,#1c2550,#070a18)"':''}>`)+`<div class="cap">${it.cap}</div>`;
+ const v=el.querySelector('video');if(v)v.play().catch(()=>{})}
+function openP(k){if(!P[k])k='aeris';cur=k;const p=P[k];$('#panel').style.setProperty('--c',p.c);
+ $$('.patch').forEach(b=>b.setAttribute('aria-selected',b.dataset.k===k));
+ $('#pname').textContent=p.n;$('#ptag').textContent=p.t;$('#pdesc').textContent=p.d;
+ $('#pitems').innerHTML=p.it.map((it,i)=>`<button data-i="${i}" aria-pressed="false"><i></i>${it.t}<small>${it.s}</small></button>`).join('');pick(0)}
+function pick(i){$$('#pitems button').forEach((b,j)=>b.setAttribute('aria-pressed',j===i));media($('#pmedia'),P[cur].it[i])}
+$('#patches').onclick=e=>{const b=e.target.closest('.patch');if(b){openP(b.dataset.k);history.replaceState(null,'','#'+b.dataset.k)}};
+$('#pitems').onclick=e=>{const b=e.target.closest('button');if(b)pick(+b.dataset.i)};
+openP(location.hash.slice(1));
+addEventListener('hashchange',()=>openP(location.hash.slice(1)));
+}
+</script>
+</body>
+</html>
