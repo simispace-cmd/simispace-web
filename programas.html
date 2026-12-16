@@ -22,12 +22,20 @@
 .phead .wrap{display:grid;grid-template-columns:1fr auto;gap:40px;align-items:end}
 .phead h1{margin-bottom:22px}
 .phead .pt{display:flex;gap:18px}
-.phead .pt img{width:clamp(56px,6vw,88px);height:auto}
+.phead .pt{gap:clamp(10px,1.4vw,20px)}
+.flip{width:clamp(70px,7.4vw,108px);aspect-ratio:1;padding:0;border:0;background:none;perspective:700px}
+.fi{position:relative;display:block;width:100%;height:100%;transform-style:preserve-3d;transition:transform .8s cubic-bezier(.3,.7,.2,1)}
+.flip.on .fi{transform:rotateY(180deg)}
+.ff,.fb{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;display:grid;place-items:center}
+.ff .tilt,.ff img{width:100%;height:100%}.ff img{object-fit:contain}
+.fb{transform:rotateY(180deg);border:2px solid var(--c);background:#05070c;align-content:center;gap:6px;text-align:center;padding:6px}
+.fb b{font:800 clamp(10px,1vw,13px)/1 Archivo,sans-serif;font-stretch:125%;color:var(--c)}
+.fb small{font-size:clamp(9px,.85vw,11px);line-height:1.2;color:#c9ccd2}
 .phead .wrap>*{animation:up 1s cubic-bezier(.2,.7,.2,1) both}.phead .pt{animation-delay:.15s}
 @media(max-width:760px){.phead .wrap{grid-template-columns:1fr}}
 </style>
 <section class="phead"><div class="wrap"><div><h1>Programas</h1><p class="lead">Sistemas aéreos, vehículos espaciales, ciencias de la vida y educación. Cuatro líneas de trabajo con un mismo objetivo.</p></div>
-<div class="pt"><img src="m/p_aeris.png" alt="AERIS"><img src="m/p_astra.png" alt="ASTRA"><img src="m/p_vitalis.png" alt="VITALIS"><img src="m/p_nova.png" alt="NOVA"></div></div></section>
+<div class="pt"><button class="flip" data-k="aeris" style="--c:var(--aeris)" aria-label="AERIS: Sistemas aéreos"><span class="fi"><span class="ff"><span class="tilt" data-tilt style="--m:url(m/p_aeris.png)"><img src="m/p_aeris.png" alt=""></span></span><span class="fb"><b>AERIS</b><small>Sistemas aéreos</small></span></span></button><button class="flip" data-k="astra" style="--c:var(--astra)" aria-label="ASTRA: Vehículos y aviónica"><span class="fi"><span class="ff"><span class="tilt" data-tilt style="--m:url(m/p_astra.png)"><img src="m/p_astra.png" alt=""></span></span><span class="fb"><b>ASTRA</b><small>Vehículos y aviónica</small></span></span></button><button class="flip" data-k="vitalis" style="--c:var(--vitalis)" aria-label="VITALIS: Ciencias de la vida"><span class="fi"><span class="ff"><span class="tilt" data-tilt style="--m:url(m/p_vitalis.png)"><img src="m/p_vitalis.png" alt=""></span></span><span class="fb"><b>VITALIS</b><small>Ciencias de la vida</small></span></span></button><button class="flip" data-k="nova" style="--c:var(--nova)" aria-label="NOVA: Educación"><span class="fi"><span class="ff"><span class="tilt" data-tilt style="--m:url(m/p_nova.png)"><img src="m/p_nova.png" alt=""></span></span><span class="fb"><b>NOVA</b><small>Educación</small></span></span></button></div></div></section>
 
 <style>
 .tabs{position:sticky;top:76px;z-index:5;background:#000;border-bottom:1px solid var(--line)}
@@ -42,7 +50,7 @@
 .prog .media img,.prog .media video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;animation:fade .7s ease both}
 .prog .cap{margin-top:14px;color:var(--mut);font-size:14px;min-height:1.6em}
 .prog .head{display:flex;align-items:center;gap:20px;margin-bottom:22px}
-.prog .head img{width:84px;height:84px;object-fit:contain}
+.prog .head img{width:96px;height:96px;object-fit:contain}
 .prog .desc{margin-bottom:36px}
 .list{border-top:1px solid var(--line)}
 .list button{display:grid;grid-template-columns:1fr auto;gap:16px;align-items:center;width:100%;min-height:60px;padding:14px 0;border:0;border-bottom:1px solid var(--line);background:none;text-align:left;font-size:17px;font-weight:500;color:#c9ccd2;transition:color .2s,padding .3s}
@@ -58,7 +66,7 @@
 <div class="wrap prog" id="panel" role="tabpanel">
 <div><div class="media" id="pmedia"></div><p class="cap" id="pcap"></p></div>
 <div>
-<div class="head"><img id="ppatch" src="" alt=""><div><span class="label" id="ptag" style="margin-bottom:10px"></span><h2 id="pname"></h2></div></div>
+<div class="head"><span class="tilt" data-tilt id="ptilt"><img id="ppatch" src="" alt=""></span><div><span class="label" id="ptag" style="margin-bottom:10px"></span><h2 id="pname"></h2></div></div>
 <p class="lead desc" id="pdesc"></p>
 <div class="list" id="pitems"></div>
 </div>
@@ -95,13 +103,14 @@ let cur;
 $('#tabs').innerHTML=Object.entries(P).map(([k,p])=>`<button role="tab" data-k="${k}" style="--c:${C[k]}" aria-selected="false"><img src="m/p_${k}.png" alt="">${p.n}</button>`).join('');
 function openP(k){if(!P[k])k='aeris';cur=k;const p=P[k];document.body.style.setProperty('--c',C[k]);
  $$('#tabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.k===k));
- $('#ppatch').src=`m/p_${k}.png`;$('#ppatch').alt=`Parche del programa ${p.n}`;$('#pname').textContent=p.n;$('#ptag').textContent=p.t;$('#pdesc').textContent=p.d;
+ $('#ppatch').src=`m/p_${k}.png`;$('#ptilt').style.setProperty('--m',`url(m/p_${k}.png)`);$('#ppatch').alt=`Parche del programa ${p.n}`;$('#pname').textContent=p.n;$('#ptag').textContent=p.t;$('#pdesc').textContent=p.d;
  $('#pitems').innerHTML=p.it.map((it,i)=>`<button data-i="${i}" aria-pressed="false"><span>${it.t}</span><small>${it.s}</small></button>`).join('');pick(0)}
 function pick(i){const it=P[cur].it[i],s='m/'+it.m;$$('#pitems button').forEach((b,j)=>b.setAttribute('aria-pressed',j===i));
  $('#pmedia').innerHTML=it.m.endsWith('.mp4')?`<video src="${s}" poster="${s.replace('.mp4','.jpg')}" autoplay muted loop playsinline></video>`:`<img src="${s}" alt="${it.t}"${it.ct?' style="object-fit:contain;padding:8%;background:#0b0c10"':''}>`;
  const v=$('#pmedia video');if(v)v.play().catch(()=>{});$('#pcap').textContent=it.cap}
 $('#tabs').onclick=e=>{const b=e.target.closest('button');if(b){openP(b.dataset.k);history.replaceState(null,'','#'+b.dataset.k)}};
 $('#pitems').onclick=e=>{const b=e.target.closest('button');if(b)pick(+b.dataset.i)};
+document.querySelector('.pt').addEventListener('click',e=>{const b=e.target.closest('.flip');if(!b)return;const on=!b.classList.contains('on');document.querySelectorAll('.flip').forEach(x=>x.classList.remove('on'));b.classList.toggle('on',on);openP(b.dataset.k);history.replaceState(null,'','#'+b.dataset.k)});
 openP(location.hash.slice(1));addEventListener('hashchange',()=>openP(location.hash.slice(1)));
 }
 </script>
