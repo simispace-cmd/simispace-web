@@ -10,7 +10,7 @@ s.insertAdjacentHTML('afterend',`<a class="skip" href="#main">Saltar al contenid
 </div></header>`);
 addEventListener('DOMContentLoaded',()=>{
  document.body.insertAdjacentHTML('beforeend',`<footer><div class="wrap">
-<div class="top"><img src="m/wordmark.png" alt="SimiSpace" style="height:15px;width:auto"><nav aria-label="Pie de página">${PAGES.map(([h,t])=>`<a href="${h}">${t}</a>`).join('')}<a href="https://www.linkedin.com/company/simi-space/posts/" target="_blank" rel="noopener">LinkedIn</a></nav></div>
+<div class="top"><img src="m/wordmark.png" alt="SimiSpace" style="height:15px;width:auto"><nav aria-label="Pie de página">${PAGES.map(([h,t])=>`<a href="${h}">${t}</a>`).join('')}<a href="https://www.linkedin.com/company/simi-space/posts/?feedView=all" target="_blank" rel="noopener">LinkedIn</a></nav></div>
 <div class="bot"><p>© ${new Date().getFullYear()} SimiSpace · Farmacias Similares. Ciudad de México.</p><div class="pp"><img src="m/p_aeris.png" alt="AERIS"><img src="m/p_astra.png" alt="ASTRA"><img src="m/p_vitalis.png" alt="VITALIS"><img src="m/p_nova.png" alt="NOVA"></div></div>
 </div></footer>`);
  const $=q=>document.querySelector(q);
