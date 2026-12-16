@@ -40,7 +40,8 @@
 <style>
 .stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-bottom:1px solid var(--line)}
 .stats div{position:relative;padding:44px 28px 40px 0;border-right:1px solid var(--line)}
-.stats div::before{content:"";position:absolute;top:-1px;left:0;width:48px;height:3px;background:var(--c)}
+.stats div::before{content:"";position:absolute;top:0;left:0;width:48px;height:3px;background:var(--c);transform:scaleX(0);transform-origin:left;transition:transform .8s cubic-bezier(.2,.7,.2,1) .2s}
+.stats.in div::before{transform:none}
 .stats div:not(:first-child)::before{left:28px}
 .stats b{color:var(--c)}
 .stats div:not(:first-child){padding-left:28px}
@@ -49,7 +50,7 @@
 .stats span{display:block;margin-top:12px;color:var(--mut);font-size:15px;line-height:1.45;max-width:24ch}
 @media(max-width:760px){.stats{grid-template-columns:1fr 1fr}.stats div{padding:30px 16px 28px 0!important;border-right:0;border-bottom:1px solid var(--line)}.stats div:nth-child(even){padding-left:16px!important;border-left:1px solid var(--line)}}
 </style>
-<section aria-label="SimiSpace en cifras"><div class="wrap stats">
+<section aria-label="SimiSpace en cifras"><div class="wrap stats rv">
 <div style="--c:var(--simi)"><b data-n="2022">2022</b><span>Año de fundación</span></div>
 <div style="--c:var(--astra)"><b data-n="4">4</b><span>Programas de desarrollo</span></div>
 <div style="--c:var(--nova)"><b data-n="145">145</b><span>Becarios en Space Center Houston</span></div>
