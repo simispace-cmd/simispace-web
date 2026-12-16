@@ -97,6 +97,7 @@ footer .top{display:flex;flex-wrap:wrap;justify-content:space-between;gap:32px;p
 footer nav{display:flex;flex-wrap:wrap;gap:12px 32px;font:600 12px/1 Archivo,sans-serif;text-transform:uppercase;letter-spacing:.14em}
 footer nav a{text-decoration:none;color:#c9ccd2}footer nav a:hover{color:#fff}
 footer .bot{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:20px;padding-top:28px;color:var(--mut)}
+footer .priv{margin-left:18px;color:#c9ccd2;text-decoration:underline;text-underline-offset:3px}footer .priv:hover{color:#fff}
 footer .pp{display:flex;gap:14px}
 footer .pp img{width:34px;height:34px;object-fit:contain;opacity:.85}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
