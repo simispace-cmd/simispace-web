@@ -218,6 +218,20 @@ const hv=document.getElementById('hv'),hf=document.getElementById('hfade');
 hv.src=matchMedia('(max-width: 900px)').matches?'m/hero720.mp4':'m/hero1080.mp4';
 hv.addEventListener('timeupdate',()=>{if(hv.duration&&hv.duration-hv.currentTime<.75)hf.classList.add('on')});
 hv.addEventListener('ended',()=>{hv.currentTime=0;hv.play().catch(()=>{});setTimeout(()=>hf.classList.remove('on'),120)});
+/* hero depth: pointer parallax + scroll drift */
+if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
+ const top=document.getElementById('top'),wrap=top.querySelector('.wrap');let mx=0,my=0,tx=0,ty=0,raf=0;
+ const fine=matchMedia('(hover:hover)').matches;
+ if(fine)top.addEventListener('pointermove',e=>{const r=top.getBoundingClientRect();mx=(e.clientX-r.left)/r.width-.5;my=(e.clientY-r.top)/r.height-.5;kick()});
+ top.addEventListener('pointerleave',()=>{mx=0;my=0;kick()});
+ addEventListener('scroll',kick,{passive:true});
+ function kick(){if(!raf)raf=requestAnimationFrame(step)}
+ function step(){raf=0;tx+=(mx-tx)*.08;ty+=(my-ty)*.08;const y=Math.min(scrollY,innerHeight);
+  hv.style.transform=`translate3d(${(-tx*22).toFixed(2)}px,${(-ty*14+y*.3).toFixed(2)}px,0) scale(1.07)`;
+  wrap.style.transform=`translate3d(${(tx*10).toFixed(2)}px,${(ty*6-y*.12).toFixed(2)}px,0)`;wrap.style.opacity=(1-y/(innerHeight*.75)).toFixed(3);
+  if(Math.abs(mx-tx)>.001||Math.abs(my-ty)>.001)kick()}
+ hv.style.willChange='transform';hv.style.transform='scale(1.07)';
+}
 }
 </script>
 <script>
@@ -312,6 +326,81 @@ $('#chips').addEventListener('click',e=>{const b=e.target.closest('button');if(!
  const needZoom=vis.every(s=>CL.includes(s.id));if(needZoom!==zoomed)zoom(needZoom);else draw();list();card(sel)});
 $('#zout').onclick=()=>zoom(false);
 chips();sel='tulum';list();card(sel);draw();addEventListener('resize',draw);
+}
+</script>
+<style>
+#quiz{--c:var(--vitalis);border-top:1px solid var(--line)}
+.qz{display:grid;grid-template-columns:1fr 1.25fr;gap:clamp(28px,5vw,80px);align-items:start;margin-top:56px}
+.qmeta{display:flex;flex-direction:column;gap:18px}
+.qbar{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px}
+.qbar i{height:4px;background:var(--line);transition:background .4s}
+.qbar i.ok{background:var(--vitalis)}.qbar i.no{background:var(--nova)}.qbar i.cur{background:#fff}
+.qcount{font:800 clamp(40px,5vw,72px)/1 var(--head);font-stretch:125%;font-variant-numeric:tabular-nums}
+.qcount small{font-size:.35em;color:var(--mut);margin-left:8px}
+.qcard{position:relative;min-height:380px;padding:clamp(24px,3vw,40px);border:1px solid var(--line);background:var(--bg2)}
+.qcard h3{font-size:clamp(20px,2vw,28px);line-height:1.15;margin-bottom:28px;text-transform:none;font-stretch:112%}
+.qopts{display:grid;gap:10px}
+.qopts button{display:grid;grid-template-columns:34px 1fr;align-items:center;gap:14px;min-height:58px;padding:10px 18px;border:1px solid var(--line);background:#000;text-align:left;font-size:16px;font-weight:500;transition:border-color .2s,background .2s,transform .15s}
+.qopts button b{font:800 12px/1 Archivo,sans-serif;font-stretch:125%;color:var(--mut)}
+.qopts button:hover:not(:disabled){border-color:#fff}
+.qopts button:active:not(:disabled){transform:scale(.99)}
+.qopts button.ok{border-color:var(--vitalis);background:rgba(95,211,90,.12)}
+.qopts button.ok b{color:var(--vitalis)}
+.qopts button.no{border-color:var(--nova);background:rgba(255,77,90,.12);animation:shk .35s}
+.qopts button.no b{color:var(--nova)}
+.qopts button:disabled{cursor:default}
+@keyframes shk{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.qfb{min-height:52px;margin-top:20px;color:var(--mut);font-size:15px}
+.qfb strong{color:#fff}
+.qnext{margin-top:8px}
+.qres{text-align:left}
+.qres .rank{font:800 clamp(28px,3.4vw,46px)/1.05 var(--head);font-stretch:125%;text-transform:uppercase;color:var(--rc,#fff);margin:14px 0 16px}
+.qres .row{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.qin{animation:up .5s cubic-bezier(.2,.7,.2,1) both}
+@media(max-width:860px){.qz{grid-template-columns:1fr}.qcard{min-height:0}}
+</style>
+<section class="sec" id="quiz">
+<div class="wrap">
+<div class="two rv"><div><span class="label">Pon a prueba lo que sabes</span><h2>¿Estás listo para el espacio?</h2></div><p class="lead">Seis preguntas sobre exploración espacial y los programas de SimiSpace. Cada intento trae preguntas distintas.</p></div>
+<div class="qz rv">
+<div class="qmeta"><div class="qbar" id="qbar"></div><div class="qcount" id="qcount" aria-live="polite">0<small>/ 6</small></div><p class="mut" id="qhint">Responde para sumar puntos. Al final recibes tu rango de misión.</p></div>
+<div class="qcard" id="qcard" aria-live="polite"></div>
+</div>
+</div>
+</section>
+<script>
+{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const POOL=[
+ {q:'¿Qué microalga cultivamos en nuestros biorreactores?',a:['Espirulina','Sargazo','Kelp'],e:'La espirulina es una microalga muy nutritiva que estudiamos para la Tierra y para el espacio.'},
+ {q:'¿A qué capa de la atmósfera llegó Dr. Simi en nuestra sonda?',a:['La estratósfera','La Luna','La Estación Espacial Internacional'],e:'Viajó en un globo de gran altitud hasta la estratósfera.'},
+ {q:'¿Cómo se llama nuestro cohete sonda?',a:['SR-1','Falcon 9','Saturno V'],e:'El SR-1 es el cohete sonda del programa ASTRA.'},
+ {q:'¿En qué ciudad opera Simi Delivery?',a:['Tulum','Tijuana','Mérida'],e:'Simi Delivery entrega medicamentos con drones en Tulum, Quintana Roo.'},
+ {q:'¿Cómo recoge el cliente su pedido en el kiosco?',a:['Con un código','Con una llave','Llamando al piloto'],e:'Escribe su código en la pantalla y el kiosco le entrega el pedido.'},
+ {q:'¿Qué liberan nuestros drones para reforestar?',a:['Bombas de semillas','Globos de agua','Costales de fertilizante'],e:'Las bombas de vida llevan semillas para recuperar zonas dañadas.'},
+ {q:'¿Con qué centro espacial trabajamos en Space U?',a:['Space Center Houston','Kennedy Space Center','Centro Espacial de Guayana'],e:'Nuestros becarios visitan Space Center Houston.'},
+ {q:'¿Con qué empresa realizamos el documental «Maestra Astronauta»?',a:['Blue Origin','SpaceX','Netflix'],e:'El documental se realizó con Blue Origin.'},
+ {q:'¿A qué altitud se considera que comienza el espacio?',a:['100 km','10 km','1,000 km'],e:'La línea de Kármán, a 100 km, es la frontera convencional del espacio.'},
+ {q:'¿Qué es un CubeSat?',a:['Un satélite pequeño','Un tipo de cohete','Un traje espacial'],e:'Es un satélite compacto, ideal como laboratorio en órbita.'},
+ {q:'¿Qué se logra en un vuelo parabólico?',a:['Segundos de microgravedad','Llegar a la órbita','Romper la barrera del sonido'],e:'Al seguir una parábola, el avión genera segundos de ingravidez.'},
+ {q:'¿Cuántos becarios han ido a Space Center Houston con nosotros?',a:['145','35','500'],e:'145 becarios de SimiSpace y Fundación Dr. Simi.'},
+ {q:'¿A qué altitud orbita la Estación Espacial Internacional?',a:['Unos 400 km','Unos 40 km','Unos 4,000 km'],e:'La EEI orbita a unos 400 km, en la órbita baja terrestre.'}];
+const N=6,RANKS=[[0,'Cadete espacial','#9ca1ab','Buen comienzo. Explora el sitio y vuelve a intentarlo.'],[3,'Piloto de pruebas','#3d9bff','Vas por buen camino hacia la órbita.'],[5,'Comandante de misión','#a875ff','Estás listo para liderar una misión.'],[6,'Astronauta SimiSpace','#5fd35a','Puntaje perfecto. El espacio te espera.']];
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+let Q,i,sc,res;
+function start(){Q=shuf(POOL).slice(0,N).map(x=>{const o=shuf(x.a);return{...x,o,k:o.indexOf(x.a[0])}});i=0;sc=0;res=[];bar();ask()}
+function bar(){$('#qbar').innerHTML=Array.from({length:N},(_,j)=>`<i class="${res[j]===1?'ok':res[j]===0?'no':j===i?'cur':''}"></i>`).join('');$('#qcount').innerHTML=`${sc}<small>/ ${N}</small>`}
+function ask(){const q=Q[i];$('#qcard').innerHTML=`<div class="qin"><span class="label">Pregunta ${i+1} de ${N}</span><h3>${q.q}</h3><div class="qopts">${q.o.map((o,j)=>`<button data-j="${j}"><b>${'ABC'[j]}</b><span>${o}</span></button>`).join('')}</div><p class="qfb" id="qfb"></p></div>`}
+$('#qcard').addEventListener('click',e=>{const b=e.target.closest('.qopts button');if(b&&!b.disabled){const q=Q[i],j=+b.dataset.j,ok=j===q.k;
+  $$('.qopts button').forEach((x,n)=>{x.disabled=true;if(n===q.k)x.classList.add('ok');else if(n===j)x.classList.add('no')});
+  if(ok)sc++;res[i]=ok?1:0;bar();
+  $('#qfb').innerHTML=`<strong>${ok?'¡Correcto!':'No exactamente.'}</strong> ${q.e}`;
+  const nx=document.createElement('button');nx.className='btn qnext';nx.textContent=i<N-1?'Siguiente':'Ver resultado';$('#qfb').after(nx);nx.focus({preventScroll:true});return}
+ if(e.target.closest('.qnext')){i++;if(i<N){bar();ask()}else done();return}
+ if(e.target.closest('#qagain'))start()});
+function done(){bar();const r=[...RANKS].reverse().find(x=>sc>=x[0]);
+ $('#qcard').innerHTML=`<div class="qin qres" style="--rc:${r[2]}"><span class="label">Tu rango de misión</span><div class="rank">${r[1]}</div><p class="lead">${sc} de ${N} respuestas correctas. ${r[3]}</p><div class="row"><button class="btn" id="qagain">Intentar de nuevo</button><a class="tlink" href="programas.html" style="align-self:center">Conocer los programas</a></div></div>`}
+start();
 }
 </script>
 </main>
