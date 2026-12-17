@@ -43,7 +43,7 @@
 .stats div::before{content:"";position:absolute;top:0;left:0;width:48px;height:3px;background:var(--c);transform:scaleX(0);transform-origin:left;transition:transform .8s cubic-bezier(.2,.7,.2,1) .2s}
 .stats.in div::before{transform:none}
 .stats div:not(:first-child)::before{left:28px}
-.stats b{color:var(--c)}
+.stats b{color:var(--bc,var(--c))}
 .stats div:not(:first-child){padding-left:28px}
 .stats div:last-child{border-right:0}
 .stats b{display:block;font:800 clamp(38px,4.6vw,64px)/1 var(--head);font-stretch:125%}
@@ -53,7 +53,7 @@
 <section aria-label="SimiSpace en cifras"><div class="wrap stats rv">
 <div style="--c:var(--simi)"><b data-n="2022">2022</b><span>Año de fundación</span></div>
 <div style="--c:var(--astra)"><b data-n="4">4</b><span>Programas de desarrollo</span></div>
-<div style="--c:var(--nova)"><b data-n="145">145</b><span>Becarios en Space Center Houston</span></div>
+<div style="--c:var(--nova);--bc:#fff"><b data-n="145">145</b><span>Becarios en Space Center Houston</span></div>
 <div style="--c:var(--aeris)"><b>Tulum</b><span>Primera operación de entrega con drones</span></div>
 </div></section>
 
@@ -135,7 +135,7 @@
 <a href="programas.html#aeris" style="--c:var(--aeris)"><span class="tilt" data-tilt style="--m:url(m/p_aeris.png)"><img src="m/p_aeris.png" alt=""></span><h3>AERIS</h3><p>Sistemas aéreos no tripulados para logística médica, reforestación y monitoreo ambiental.</p><span class="tlink">Ver programa</span></a>
 <a href="programas.html#astra" style="--c:var(--astra)"><span class="tilt" data-tilt style="--m:url(m/p_astra.png)"><img src="m/p_astra.png" alt=""></span><h3>ASTRA</h3><p>Vehículos, cargas útiles y aviónica de desarrollo propio, de la estratósfera a la órbita.</p><span class="tlink">Ver programa</span></a>
 <a href="programas.html#vitalis" style="--c:var(--vitalis)"><span class="tilt" data-tilt style="--m:url(m/p_vitalis.png)"><img src="m/p_vitalis.png" alt=""></span><h3>VITALIS</h3><p>Investigación biomédica y biotecnológica aplicada a la salud en la Tierra y en el espacio.</p><span class="tlink">Ver programa</span></a>
-<a href="programas.html#nova" style="--c:var(--nova)"><span class="tilt" data-tilt style="--m:url(m/p_nova.png)"><img src="m/p_nova.png" alt=""></span><h3>NOVA</h3><p>Programas educativos y de divulgación científica para niñas, niños y jóvenes.</p><span class="tlink">Ver programa</span></a>
+<a href="programas.html#nova" style="--c:#ffffff"><span class="tilt" data-tilt style="--m:url(m/p_nova.png)"><img src="m/p_nova.png" alt=""></span><h3>NOVA</h3><p>Programas educativos y de divulgación científica para niñas, niños y jóvenes.</p><span class="tlink">Ver programa</span></a>
 </div>
 </div>
 </section>
@@ -166,7 +166,7 @@
 </svg></div><ul class="locs"><li data-site="valle" style="--mc:#ffffff"><span class="dt"></span><h3>Valle de México</h3><p>Sede de SimiSpace en la Ciudad de México y sitios de reforestación con drones en Sierra de Guadalupe, Sierra de Patlachique y Cerro Gordo.</p></li><li data-site="tulum" style="--mc:#3d9bff"><span class="dt"></span><h3>Tulum</h3><p>Simi Delivery: medicamentos entregados con drones hasta el kiosco de recolección.</p></li><li data-site="aca" style="--mc:#3d9bff"><span class="dt"></span><h3>Acapulco</h3><p>Reforestación con bombas de vida lanzadas desde drones.</p></li><li data-site="hou" style="--mc:#ff4d5a"><span class="dt"></span><h3>Houston</h3><p>Space U: becarios de SimiSpace y Fundación Dr. Simi en Space Center Houston.</p></li></ul></div>
 </div>
 </section>
-<section class="feat rev" style="--c:var(--nova)">
+<section class="feat rev" style="--c:#ffffff">
 <div class="txt rv">
 <span class="label">NOVA · Educación</span>
 <h2>145 becarios en Space Center Houston</h2>
