@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nosotros · SimiSpace</title>
+<meta name="description" content="Quiénes somos: SimiSpace, la división espacial de Farmacias Similares, fundada en 2022. Misión, programas y presencia internacional.">
+<meta name="theme-color" content="#000000">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="SimiSpace">
+<meta property="og:title" content="Nosotros · SimiSpace">
+<meta property="og:description" content="La división espacial de Farmacias Similares, desde 2022.">
+<link rel="preload" href="fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="site.css">
+</head>
+<body class="sub" style="--c:var(--simi)">
+<script src="chrome.js"></script>
+<main id="main">
+
+<section class="panel short">
+<img src="m/hero.jpg" alt="" style="object-position:60% 50%">
+<div class="sh"></div>
+<div class="wrap"><h1>Nosotros</h1><p class="lead">Somos la ventana de México y Latinoamérica al espacio: la división espacial de Farmacias Similares, la cadena farmacéutica más grande de México.</p></div>
+</section>
+
+<style>
+.story{display:grid;grid-template-columns:1fr 1.15fr;gap:clamp(28px,6vw,96px);align-items:start}
+.story h2{max-width:12ch}
+.story .txt p{color:#d6d9df;font-size:clamp(17px,1.35vw,19px);margin-bottom:20px;max-width:60ch}
+.story .txt p:last-child{margin-bottom:0}
+.pillars{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--line);margin-top:clamp(56px,8vw,96px)}
+.pillars div{padding:32px 28px 8px 0}
+.pillars div:not(:first-child){padding-left:28px;border-left:1px solid var(--line)}
+.pillars b{display:block;font:800 15px/1.25 var(--head);font-stretch:125%;text-transform:uppercase;margin-bottom:10px}
+.pillars p{color:var(--mut);font-size:15px;line-height:1.55}
+@media(max-width:860px){.story{grid-template-columns:1fr}.pillars{grid-template-columns:1fr}.pillars div{padding:24px 0!important;border-left:0!important;border-bottom:1px solid var(--line)}}
+</style>
+<section class="sec">
+<div class="wrap">
+<div class="story rv">
+<h2>Una farmacia con programa espacial</h2>
+<div class="txt">
+<p>SimiSpace nació en 2022 dentro de Farmacias Similares con una idea sencilla: la exploración espacial no tiene que ser lejana para México. La investigación que se hace para cuidar a los astronautas puede volver a la Tierra en forma de salud, tecnología y oportunidades.</p>
+<p>Desde entonces llevamos a Dr. Simi a la estratósfera, pusimos en marcha entregas de medicamentos con drones en Tulum, cultivamos microalgas en nuestros propios biorreactores y, junto con Fundación Dr. Simi, hemos llevado a 145 niñas y niños becados a Space Center Houston.</p>
+<p>Trabajamos con un equipo multidisciplinario de ingeniería, biomedicina, biotecnología y divulgación, organizado en cuatro programas.</p>
+</div>
+</div>
+<div class="pillars rv">
+<div><b>Misión</b><p>Desarrollar tecnología espacial desde México con aplicación directa en la salud y el bienestar de las personas.</p></div>
+<div><b>Visión</b><p>Ser el referente de la exploración espacial en Latinoamérica, con desarrollos propios de la estratósfera a la órbita.</p></div>
+<div><b>Compromiso</b><p>Acercar la ciencia a niñas, niños y jóvenes, sobre todo de comunidades de bajos recursos.</p></div>
+</div>
+</div>
+</section>
+
+<style>
+.orgs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:56px}
+.orgs a{position:relative;display:flex;flex-direction:column;gap:12px;padding:28px 24px 26px;background:#000;border:1px solid var(--line);text-decoration:none;transition:border-color .3s}
+.orgs a::before{content:"";position:absolute;top:-1px;left:-1px;right:-1px;height:3px;background:var(--c);transform:scaleX(0);transform-origin:left;transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+.orgs a:hover::before{transform:none}
+.orgs a:hover{border-color:rgba(255,255,255,.3)}
+.orgs img{width:80px;height:80px;object-fit:contain;margin-bottom:6px}
+.orgs p{color:var(--mut);font-size:15px;line-height:1.5}
+@media(max-width:960px){.orgs{grid-template-columns:1fr 1fr}}
+@media(max-width:520px){.orgs{grid-template-columns:1fr}}
+</style>
+<section class="sec alt rule">
+<div class="wrap">
+<div class="two rv"><h2>Cómo nos organizamos</h2><p class="lead">Cada programa tiene su propio equipo, sus objetivos anuales y una línea de proyectos.</p></div>
+<div class="orgs rv">
+<a href="programas.html#aeris" style="--c:var(--aeris)"><img src="m/p_aeris.png" alt=""><h3>AERIS</h3><p>Sistemas aéreos no tripulados: logística médica, reforestación y monitoreo.</p></a>
+<a href="programas.html#astra" style="--c:var(--astra)"><img src="m/p_astra.png" alt=""><h3>ASTRA</h3><p>Aviónica, cargas útiles y vehículos propios rumbo a la órbita.</p></a>
+<a href="programas.html#vitalis" style="--c:var(--vitalis)"><img src="m/p_vitalis.png" alt=""><h3>VITALIS</h3><p>Biomedicina y biotecnología aplicadas a la salud en la Tierra y en el espacio.</p></a>
+<a href="programas.html#nova" style="--c:#ffffff"><img src="m/p_nova.png" alt=""><h3>NOVA</h3><p>Educación y divulgación científica para la siguiente generación.</p></a>
+</div>
+</div>
+</section>
+
+<style>
+.events{list-style:none;margin:56px 0 0;padding:0;border-top:1px solid var(--line)}
+.events li{display:grid;grid-template-columns:120px 1fr auto;gap:24px;align-items:baseline;padding:26px 0;border-bottom:1px solid var(--line);transition:padding .3s}
+.events li:hover{padding-left:12px}
+.events time{font:800 clamp(22px,2.2vw,30px)/1 var(--head);font-stretch:125%;color:var(--simi)}
+.events strong{display:block;font:800 16px/1.3 var(--head);font-stretch:112%;text-transform:uppercase;margin-bottom:6px}
+.events span{color:var(--mut);font-size:15px}
+.events .city{color:#c9ccd2;font-size:15px;white-space:nowrap;text-align:right}
+@media(max-width:700px){.events li{grid-template-columns:80px 1fr}.events .city{grid-column:2;text-align:left}}
+</style>
+<section class="sec" id="presencia">
+<div class="wrap">
+<div class="two rv"><h2>Presencia internacional</h2><p class="lead">Llevamos el trabajo de SimiSpace a congresos y foros del sector espacial en México y el mundo.</p></div>
+<ol class="events rv" reversed>
+<li><time>2026</time><div><strong>Talent Land España</strong><span>Charla sobre medicina espacial con SimiSpace y Dr. Simi.</span></div><span class="city">España</span></li>
+<li><time>2024</time><div><strong>Congreso Astronáutico Internacional (IAC)</strong><span>Presentación en el principal congreso espacial del mundo.</span></div><span class="city">Milán, Italia</span></li>
+<li><time>2024</time><div><strong>Space Exploration Educators Conference</strong><span>Conferencia para educadores del sector espacial.</span></div><span class="city">Houston, EUA</span></li>
+<li><time>2023</time><div><strong>Space Exploration Educators Conference</strong><span>Conferencia para educadores del sector espacial.</span></div><span class="city">Houston, EUA</span></li>
+<li><time>2022</time><div><strong>Congreso Astronáutico Internacional (IAC)</strong><span>Presentación en el principal congreso espacial del mundo.</span></div><span class="city">París, Francia</span></li>
+</ol>
+</div>
+</section>
+
+<a class="nextp" href="contacto.html" style="--c:var(--simi)"><img src="m/plush.jpg" alt="" style="object-position:50% 40%"><div class="wrap"><span class="label">Siguiente</span><h2>Contacto</h2><span class="tlink" style="align-self:flex-start">Ver página</span></div></a>
+</main>
+</body>
+</html>

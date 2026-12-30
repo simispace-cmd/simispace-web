@@ -1,5 +1,5 @@
 {
-const PAGES=[['index.html','Inicio'],['programas.html','Programas'],['delivery.html','Simi Delivery'],['ruta.html','Ruta al espacio'],['impacto.html','Impacto'],['contacto.html','Contacto']];
+const PAGES=[['index.html','Inicio'],['programas.html','Programas'],['delivery.html','Simi Delivery'],['ruta.html','Ruta al espacio'],['impacto.html','Impacto'],['nosotros.html','Nosotros'],['contacto.html','Contacto']];
 const here=((location.pathname.split('/').pop()||'index').replace(/\.html$/,''))+'.html';
 const s=document.currentScript;
 const ic=document.createElement('link');ic.rel='icon';ic.href='m/emblem.png';document.head.appendChild(ic);
